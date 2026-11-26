@@ -1,0 +1,11 @@
+# Server-specific overrides (may contain mail settings)
+site/app/config.local.php
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+node_modules/
+__pycache__/

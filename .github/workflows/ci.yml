@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: PHP syntax check
+        run: find site -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Smoke test every page
+        run: |
+          cd site
+          printf "<?php return ['base_url'=>'http://localhost:8080','force_https'=>false];" > app/config.local.php
+          php -S localhost:8080 > /tmp/php.log 2>&1 &
+          sleep 1
+          for p in "" "index.php?l=1" about.php team.php services.php contact.php careers.php legal.php \
+                   "lawyer.php?id=andre-bassil" "lawyer.php?id=chady-aya" "lawyer.php?id=anna-fahd" \
+                   "lawyer.php?id=larissa-daoud" "lawyer.php?id=sandra-el-hage"; do
+            code=$(curl -s -o /tmp/page.html -w '%{http_code}' "http://localhost:8080/$p")
+            echo "$code /$p"
+            [ "$code" = "200" ] || exit 1
+            ! grep -qE '<b>(Warning|Notice|Fatal error|Deprecated)</b>' /tmp/page.html || exit 1
+          done
+          [ "$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:8080/lawyer.php?id=unknown')" = "404" ]
+          ! grep -qiE 'warning|fatal|deprecated' /tmp/php.log
