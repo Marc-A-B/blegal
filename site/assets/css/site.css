@@ -95,6 +95,7 @@ main:focus { outline: none; }
 
 .prose { max-width: 68ch; }
 .prose--narrow { max-width: 760px; }
+.page-legal .prose p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .prose h2 { margin-top: 2em; }
 .prose ul { padding-left: 1.2em; margin-bottom: 1em; }
 .prose li { margin-bottom: .4em; }
