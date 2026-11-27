@@ -54,6 +54,53 @@
     });
   }
 
+  /* Homepage slideshow (the original blegal.me slider): autoplay with pause,
+     arrows and dots. Without JavaScript the first slide simply stays visible. */
+  var slider = document.querySelector('[data-slider]');
+  if (slider) {
+    var media = slider.querySelectorAll('[data-slide]');
+    var captions = slider.querySelectorAll('[data-caption]');
+    var dots = slider.querySelectorAll('[data-goto]');
+    var pauseBtn = slider.querySelector('[data-pause]');
+    var pauseIcon = slider.querySelector('[data-pause-icon]');
+    var current = 0, timer = null, DELAY = 6000;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var playing = !reduceMotion, hovered = false;
+
+    var show = function (i) {
+      current = (i + media.length) % media.length;
+      media.forEach(function (m, k) { m.classList.toggle('is-active', k === current); });
+      captions.forEach(function (c, k) {
+        c.classList.toggle('is-active', k === current);
+        if (k === current) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach(function (d, k) { if (k === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    };
+    var schedule = function () {
+      clearInterval(timer);
+      if (playing && !hovered) timer = setInterval(function () { show(current + 1); }, DELAY);
+    };
+    var setPlaying = function (p) {
+      playing = p;
+      pauseBtn.setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow');
+      pauseIcon.textContent = p ? '❚❚' : '►';
+      schedule();
+    };
+
+    slider.querySelector('[data-controls]').hidden = false;
+    slider.querySelector('[data-prev]').addEventListener('click', function () { show(current - 1); schedule(); });
+    slider.querySelector('[data-next]').addEventListener('click', function () { show(current + 1); schedule(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-goto')); schedule(); }); });
+    pauseBtn.addEventListener('click', function () { setPlaying(!playing); });
+    // Pause while the pointer or keyboard focus is inside (WCAG 2.2.2)
+    slider.addEventListener('mouseenter', function () { hovered = true; schedule(); });
+    slider.addEventListener('mouseleave', function () { hovered = false; schedule(); });
+    slider.addEventListener('focusin', function () { hovered = true; schedule(); });
+    slider.addEventListener('focusout', function (e) { if (!slider.contains(e.relatedTarget)) { hovered = false; schedule(); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else schedule(); });
+    setPlaying(playing);
+  }
+
   /* Current year in the footer */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

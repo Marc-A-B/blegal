@@ -145,7 +145,7 @@
 <ul>
 <li>8-point scale: <code>--s-1</code> 8 px … <code>--s-7</code> 96 px. Section padding is fluid from 64 to 112 px.</li>
 <li>Container 1200 px with a fluid gutter of 16–32 px.</li>
-<li>Grid patterns: split 50/50; prose 1:2; sidebar 280 px + content; profile content + 340 px aside.</li>
+<li>Grid patterns: split 50/50; prose 1:2; sidebar 280 px + content; team presentation 5:7, alternating.</li>
 <li>Radius 2 px (sober, near-square). One shadow token, used only on floating cards.</li>
 </ul>
 <h2>Components</h2>
@@ -184,8 +184,8 @@
 <td></td>
 </tr>
 <tr>
-<td>Proof strip</td>
-<td><code>.proof</code></td>
+<td>Hero slideshow</td>
+<td><code>.hero</code>, <code>.hero__media</code>, <code>.hero__caption</code>, <code>.hero__controls</code></td>
 <td></td>
 </tr>
 <tr>
@@ -199,8 +199,8 @@
 <td></td>
 </tr>
 <tr>
-<td>Lawyer card / strip / profile</td>
-<td><code>.lawyer-card</code>, <code>.team-strip</code>, <code>.profile-hero</code>, <code>.glance</code></td>
+<td>Lawyer presentation / team strip</td>
+<td><code>.lawyers</code>, <code>.lawyer</code>, <code>.team-strip</code></td>
 <td></td>
 </tr>
 <tr>
@@ -230,7 +230,7 @@
 <h2>Motion</h2>
 <ul>
 <li>200–400 ms transitions with <code>cubic-bezier(.2,.7,.2,1)</code>: underline grows, arrows nudge, images zoom slightly on hover.</li>
-<li>All motion is disabled under <code>prefers-reduced-motion</code>. There are no carousels or auto-rotation.</li>
+<li>All motion is disabled under <code>prefers-reduced-motion</code>. The homepage slideshow then starts paused, and it always has a pause button and stops while hovered or focused (WCAG 2.2.2).</li>
 </ul>
 <nav class="pager" aria-label="Previous and next"><a href="05-WIREFRAMES.html">← Wireframe descriptions</a><a href="07-CONTENT-CHANGES.html">Content changes (for approval) →</a></nav></article>
 </main>

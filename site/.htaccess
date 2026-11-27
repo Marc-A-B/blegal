@@ -16,7 +16,9 @@ AddDefaultCharset UTF-8
 
   # Old PHP addresses (incl. ?l=1) -> new HTML pages, permanently.
   RewriteCond %{QUERY_STRING} (?:^|&)id=([a-z0-9-]+)
-  RewriteRule ^lawyer\.php$ /lawyer-%1.html? [L,R=301]
+  RewriteRule ^lawyer\.php$ /team.html#%1 [NE,QSD,L,R=301]
+  # Former individual profile pages now live on the team page
+  RewriteRule ^lawyer-([a-z0-9-]+)\.html$ /team.html#$1 [NE,L,R=301]
   RewriteRule ^index\.php$ /? [L,R=301]
   RewriteRule ^(about|team|services|contact|careers|legal)\.php$ /$1.html? [L,R=301]
 

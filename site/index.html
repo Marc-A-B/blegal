@@ -113,58 +113,214 @@
     </header>
 
     <main id="main" tabindex="-1">
-      <!-- HERO — replaces the 7-image Nivo slider; its captions become the headline, subline and proof points. -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__media">
-          <picture
-            ><source
-              type="image/webp"
-              srcset="
-                assets/img/team-library-640.webp   640w,
-                assets/img/team-library-960.webp   960w,
-                assets/img/team-library-1440.webp 1440w,
-                assets/img/team-library-1920.webp 1920w,
-                assets/img/team-library-2560.webp 2560w
-              "
-              sizes="100vw" />
-            <img
-              src="assets/img/team-library-2560.jpg"
-              srcset="
-                assets/img/team-library-640.jpg   640w,
-                assets/img/team-library-960.jpg   960w,
-                assets/img/team-library-1440.jpg 1440w,
-                assets/img/team-library-1920.jpg 1920w,
-                assets/img/team-library-2560.jpg 2560w
-              "
-              sizes="100vw"
-              width="2560"
-              height="1150"
-              alt="The bLEGAL legal team in the firm&#039;s library in Jounieh"
-              loading="eager"
-              decoding="async"
-              fetchpriority="high"
-          /></picture>
+      <!-- HERO SLIDESHOW — the 7 slides and captions of the original blegal.me homepage slider -->
+      <section class="hero" aria-roledescription="carousel" aria-label="bLEGAL Law Firm" data-slider>
+        <div class="hero__slides">
+          <div class="hero__media is-active" data-slide>
+            <picture
+              ><source
+                type="image/webp"
+                srcset="
+                  assets/img/team-library-640.webp   640w,
+                  assets/img/team-library-960.webp   960w,
+                  assets/img/team-library-1440.webp 1440w,
+                  assets/img/team-library-1920.webp 1920w,
+                  assets/img/team-library-2560.webp 2560w
+                "
+                sizes="100vw" />
+              <img
+                src="assets/img/team-library-2560.jpg"
+                srcset="
+                  assets/img/team-library-640.jpg   640w,
+                  assets/img/team-library-960.jpg   960w,
+                  assets/img/team-library-1440.jpg 1440w,
+                  assets/img/team-library-1920.jpg 1920w,
+                  assets/img/team-library-2560.jpg 2560w
+                "
+                sizes="100vw"
+                width="2560"
+                height="1150"
+                alt="The bLEGAL legal team in the firm&#039;s library in Jounieh"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+            /></picture>
+          </div>
+          <div class="hero__media" data-slide>
+            <picture
+              ><source type="image/webp" srcset="assets/img/codes-480.webp 480w, assets/img/codes-940.webp 940w" sizes="100vw" />
+              <img
+                src="assets/img/codes-940.jpg"
+                srcset="assets/img/codes-480.jpg 480w, assets/img/codes-940.jpg 940w"
+                sizes="100vw"
+                width="940"
+                height="421"
+                alt="Volumes of Lebanese legal codes in the bLEGAL library"
+                loading="lazy"
+                decoding="async"
+            /></picture>
+          </div>
+          <div class="hero__media" data-slide>
+            <picture
+              ><source
+                type="image/webp"
+                srcset="assets/img/building-night-480.webp 480w, assets/img/building-night-900.webp 900w"
+                sizes="100vw" />
+              <img
+                src="assets/img/building-night-900.jpg"
+                srcset="assets/img/building-night-480.jpg 480w, assets/img/building-night-900.jpg 900w"
+                sizes="100vw"
+                width="900"
+                height="404"
+                alt="The Business Center building in Jounieh at night"
+                loading="lazy"
+                decoding="async"
+            /></picture>
+          </div>
+          <div class="hero__media" data-slide>
+            <picture
+              ><source
+                type="image/webp"
+                srcset="assets/img/extended-team-480.webp 480w, assets/img/extended-team-900.webp 900w"
+                sizes="100vw" />
+              <img
+                src="assets/img/extended-team-900.jpg"
+                srcset="assets/img/extended-team-480.jpg 480w, assets/img/extended-team-900.jpg 900w"
+                sizes="100vw"
+                width="900"
+                height="404"
+                alt="The extended bLEGAL team at the firm&#039;s offices"
+                loading="lazy"
+                decoding="async"
+            /></picture>
+          </div>
+          <div class="hero__media" data-slide>
+            <picture
+              ><source
+                type="image/webp"
+                srcset="
+                  assets/img/lawyers-library-640.webp   640w,
+                  assets/img/lawyers-library-960.webp   960w,
+                  assets/img/lawyers-library-1440.webp 1440w,
+                  assets/img/lawyers-library-1920.webp 1920w,
+                  assets/img/lawyers-library-2560.webp 2560w
+                "
+                sizes="100vw" />
+              <img
+                src="assets/img/lawyers-library-2560.jpg"
+                srcset="
+                  assets/img/lawyers-library-640.jpg   640w,
+                  assets/img/lawyers-library-960.jpg   960w,
+                  assets/img/lawyers-library-1440.jpg 1440w,
+                  assets/img/lawyers-library-1920.jpg 1920w,
+                  assets/img/lawyers-library-2560.jpg 2560w
+                "
+                sizes="100vw"
+                width="2560"
+                height="1150"
+                alt="bLEGAL lawyers in the firm&#039;s library"
+                loading="lazy"
+                decoding="async"
+            /></picture>
+          </div>
+          <div class="hero__media" data-slide>
+            <picture
+              ><source
+                type="image/webp"
+                srcset="assets/img/office-480.webp 480w, assets/img/office-800.webp 800w, assets/img/office-1104.webp 1104w"
+                sizes="100vw" />
+              <img
+                src="assets/img/office-1104.jpg"
+                srcset="assets/img/office-480.jpg 480w, assets/img/office-800.jpg 800w, assets/img/office-1104.jpg 1104w"
+                sizes="100vw"
+                width="1104"
+                height="496"
+                alt="Managing partner&#039;s office at bLEGAL"
+                loading="lazy"
+                decoding="async"
+            /></picture>
+          </div>
+          <div class="hero__media" data-slide>
+            <picture
+              ><source
+                type="image/webp"
+                srcset="assets/img/building-dusk-480.webp 480w, assets/img/building-dusk-900.webp 900w"
+                sizes="100vw" />
+              <img
+                src="assets/img/building-dusk-900.jpg"
+                srcset="assets/img/building-dusk-480.jpg 480w, assets/img/building-dusk-900.jpg 900w"
+                sizes="100vw"
+                width="900"
+                height="404"
+                alt="The Business Center on Adlieh Street, Jounieh, at dusk"
+                loading="lazy"
+                decoding="async"
+            /></picture>
+          </div>
         </div>
         <div class="container hero__content">
-          <p class="eyebrow eyebrow--light">bLEGAL Law Firm · Jounieh, Lebanon</p>
-          <h1 id="hero-title" class="hero__title">Private Law Specialists <em>with an Array of Expertise</em></h1>
-          <p class="hero__lead">Professional, efficient, and personal legal advice — catered to your specific needs.</p>
+          <h1 class="eyebrow eyebrow--light">bLEGAL Law Firm · Jounieh, Lebanon</h1>
+          <div class="hero__captions" aria-live="off" data-captions>
+            <div class="hero__caption is-active" role="group" aria-roledescription="slide" aria-label="1 of 7" data-caption>
+              <p class="hero__title">Private Law Specialists <em>with an Array of Expertise</em></p>
+            </div>
+            <div class="hero__caption" role="group" aria-roledescription="slide" aria-label="2 of 7" data-caption aria-hidden="true">
+              <p class="hero__title">Professional, efficient, and personal legal advice <em>Catered to your specific needs</em></p>
+            </div>
+            <div class="hero__caption" role="group" aria-roledescription="slide" aria-label="3 of 7" data-caption aria-hidden="true">
+              <p class="hero__title">Strategically located in the heart of Keserwan <em>facing the Court of Justice in Jounieh</em></p>
+            </div>
+            <div class="hero__caption" role="group" aria-roledescription="slide" aria-label="4 of 7" data-caption aria-hidden="true">
+              <p class="hero__title">A Team of Legal Professionals <em>All Under One Office</em></p>
+            </div>
+            <div class="hero__caption" role="group" aria-roledescription="slide" aria-label="5 of 7" data-caption aria-hidden="true">
+              <p class="hero__title">bLEGAL <em>LAW FIRM</em></p>
+            </div>
+            <div class="hero__caption" role="group" aria-roledescription="slide" aria-label="6 of 7" data-caption aria-hidden="true">
+              <p class="hero__title">Legal Counsel <em>Serving your needs</em></p>
+            </div>
+            <div class="hero__caption" role="group" aria-roledescription="slide" aria-label="7 of 7" data-caption aria-hidden="true">
+              <p class="hero__title">
+                Contact us <em>Visit us at our offices in Jounieh facing the Court of Justice. Call to reserve an appointment.</em>
+              </p>
+            </div>
+          </div>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="contact.html?topic=consultation#enquiry">Schedule a consultation</a>
             <a class="btn btn--outline-light btn--lg" href="services.html">Explore our expertise</a>
           </div>
-        </div>
-      </section>
-
-      <!-- PROOF STRIP — facts already stated on the original site -->
-      <section class="proof" aria-label="Why bLEGAL">
-        <div class="container">
-          <ul class="proof__list">
-            <li><strong>Beirut Bar Association</strong><span>All members officially registered</span></li>
-            <li><strong>Facing the Court of Justice</strong><span>In the heart of Keserwan, Jounieh</span></li>
-            <li><strong>Lebanon &amp; overseas</strong><span>Individuals, multi-nationals &amp; institutions</span></li>
-            <li><strong>MENA network</strong><span>Strong connections with legal offices across the region</span></li>
-          </ul>
+          <div class="hero__controls" hidden data-controls>
+            <button class="hero__arrow" type="button" data-prev aria-label="Previous slide"><span aria-hidden="true">←</span></button>
+            <div class="hero__dots">
+              <button
+                class="hero__dot"
+                type="button"
+                data-goto="0"
+                aria-label="Show slide 1: Private Law Specialists"
+                aria-current="true"
+              ></button>
+              <button
+                class="hero__dot"
+                type="button"
+                data-goto="1"
+                aria-label="Show slide 2: Professional, efficient, and personal legal advice"
+              ></button>
+              <button
+                class="hero__dot"
+                type="button"
+                data-goto="2"
+                aria-label="Show slide 3: Strategically located in the heart of Keserwan"
+              ></button>
+              <button class="hero__dot" type="button" data-goto="3" aria-label="Show slide 4: A Team of Legal Professionals"></button>
+              <button class="hero__dot" type="button" data-goto="4" aria-label="Show slide 5: bLEGAL"></button>
+              <button class="hero__dot" type="button" data-goto="5" aria-label="Show slide 6: Legal Counsel"></button>
+              <button class="hero__dot" type="button" data-goto="6" aria-label="Show slide 7: Contact us"></button>
+            </div>
+            <button class="hero__arrow" type="button" data-next aria-label="Next slide"><span aria-hidden="true">→</span></button>
+            <button class="hero__pause" type="button" data-pause aria-label="Pause slideshow">
+              <span aria-hidden="true" data-pause-icon>❚❚</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -299,84 +455,72 @@
           <ul class="xp-index">
             <li>
               <a href="services.html#business-corporate-law">
-                <span class="xp-index__num">01</span>
                 <span class="xp-index__title">Business and Corporate Law</span>
                 <span class="xp-index__group">Business &amp; Commercial</span>
               </a>
             </li>
             <li>
               <a href="services.html#intellectual-property-law">
-                <span class="xp-index__num">02</span>
                 <span class="xp-index__title">Intellectual Property Law</span>
                 <span class="xp-index__group">Business &amp; Commercial</span>
               </a>
             </li>
             <li>
               <a href="services.html#bankruptcy-liquidation">
-                <span class="xp-index__num">03</span>
                 <span class="xp-index__title">Bankruptcy &amp; Liquidation</span>
                 <span class="xp-index__group">Business &amp; Commercial</span>
               </a>
             </li>
             <li>
               <a href="services.html#real-estate-law">
-                <span class="xp-index__num">04</span>
                 <span class="xp-index__title">Real Estate Law</span>
                 <span class="xp-index__group">Property, Family &amp; Estates</span>
               </a>
             </li>
             <li>
               <a href="services.html#inheritance-law">
-                <span class="xp-index__num">05</span>
                 <span class="xp-index__title">Inheritance Law</span>
                 <span class="xp-index__group">Property, Family &amp; Estates</span>
               </a>
             </li>
             <li>
               <a href="services.html#leasing-law">
-                <span class="xp-index__num">06</span>
                 <span class="xp-index__title">Leasing Law</span>
                 <span class="xp-index__group">Property, Family &amp; Estates</span>
               </a>
             </li>
             <li>
               <a href="services.html#civil-contract-law">
-                <span class="xp-index__num">07</span>
                 <span class="xp-index__title">Civil Contract Law</span>
                 <span class="xp-index__group">Contracts, Liability &amp; Employment</span>
               </a>
             </li>
             <li>
               <a href="services.html#liability-torts">
-                <span class="xp-index__num">08</span>
                 <span class="xp-index__title">Liability Law &amp; Torts</span>
                 <span class="xp-index__group">Contracts, Liability &amp; Employment</span>
               </a>
             </li>
             <li>
               <a href="services.html#labor-law">
-                <span class="xp-index__num">09</span>
                 <span class="xp-index__title">Labor Law</span>
                 <span class="xp-index__group">Contracts, Liability &amp; Employment</span>
               </a>
             </li>
             <li>
               <a href="services.html#educational-institutions">
-                <span class="xp-index__num">10</span>
                 <span class="xp-index__title">Educational Institutions</span>
                 <span class="xp-index__group">Institutions</span>
               </a>
             </li>
             <li>
               <a href="services.html#wakf">
-                <span class="xp-index__num">11</span>
                 <span class="xp-index__title">Wakf</span>
                 <span class="xp-index__group">Institutions</span>
               </a>
             </li>
             <li>
               <a href="services.html#non-governmental-organizations">
-                <span class="xp-index__num">12</span>
                 <span class="xp-index__title">Non-Governmental Organizations</span>
                 <span class="xp-index__group">Institutions</span>
               </a>
@@ -397,7 +541,7 @@
           </header>
           <ul class="team-strip">
             <li>
-              <a class="team-strip__card" href="lawyer-andre-bassil.html">
+              <a class="team-strip__card" href="team.html#andre-bassil">
                 <picture
                   ><source
                     type="image/webp"
@@ -418,7 +562,28 @@
               </a>
             </li>
             <li>
-              <a class="team-strip__card" href="lawyer-chady-aya.html">
+              <a class="team-strip__card" href="team.html#anna-fahd">
+                <picture
+                  ><source
+                    type="image/webp"
+                    srcset="assets/img/anna-fahd-320.webp 320w, assets/img/anna-fahd-500.webp 500w"
+                    sizes="(min-width: 1100px) 220px, (min-width: 640px) 30vw, 45vw" />
+                  <img
+                    src="assets/img/anna-fahd-500.jpg"
+                    srcset="assets/img/anna-fahd-320.jpg 320w, assets/img/anna-fahd-500.jpg 500w"
+                    sizes="(min-width: 1100px) 220px, (min-width: 640px) 30vw, 45vw"
+                    width="500"
+                    height="464"
+                    alt="Anna Sh. Fahd"
+                    loading="lazy"
+                    decoding="async"
+                /></picture>
+                <span class="team-strip__name">Anna Sh. Fahd</span>
+                <span class="team-strip__role">Partner, Head of Corporate</span>
+              </a>
+            </li>
+            <li>
+              <a class="team-strip__card" href="team.html#chady-aya">
                 <picture
                   ><source
                     type="image/webp"
@@ -439,28 +604,7 @@
               </a>
             </li>
             <li>
-              <a class="team-strip__card" href="lawyer-anna-fahd.html">
-                <picture
-                  ><source
-                    type="image/webp"
-                    srcset="assets/img/anna-fahd-320.webp 320w, assets/img/anna-fahd-500.webp 500w"
-                    sizes="(min-width: 1100px) 220px, (min-width: 640px) 30vw, 45vw" />
-                  <img
-                    src="assets/img/anna-fahd-500.jpg"
-                    srcset="assets/img/anna-fahd-320.jpg 320w, assets/img/anna-fahd-500.jpg 500w"
-                    sizes="(min-width: 1100px) 220px, (min-width: 640px) 30vw, 45vw"
-                    width="500"
-                    height="464"
-                    alt="Anna Sh. Fahd"
-                    loading="lazy"
-                    decoding="async"
-                /></picture>
-                <span class="team-strip__name">Anna Sh. Fahd</span>
-                <span class="team-strip__role">Lawyer</span>
-              </a>
-            </li>
-            <li>
-              <a class="team-strip__card" href="lawyer-larissa-daoud.html">
+              <a class="team-strip__card" href="team.html#larissa-daoud">
                 <picture
                   ><source
                     type="image/webp"
@@ -481,7 +625,7 @@
               </a>
             </li>
             <li>
-              <a class="team-strip__card" href="lawyer-sandra-el-hage.html">
+              <a class="team-strip__card" href="team.html#sandra-el-hage">
                 <picture
                   ><source
                     type="image/webp"
@@ -539,7 +683,7 @@
               <a class="btn btn--primary" href="contact.html#enquiry">Contact a lawyer</a>
               <a
                 class="link-arrow"
-                href="https://www.google.com/maps/search/?api=1&amp;query=33.98498,35.63683"
+                href="https://www.google.com/maps/search/?api=1&amp;query=bLEGAL+Law+Firm%2C+Business+Center%2C+Adlieh+Street%2C+Jounieh%2C+Lebanon"
                 target="_blank"
                 rel="noopener"
                 >Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a
@@ -588,7 +732,7 @@
           <p>
             <a
               class="link-arrow"
-              href="https://www.google.com/maps/search/?api=1&amp;query=33.98498,35.63683"
+              href="https://www.google.com/maps/search/?api=1&amp;query=bLEGAL+Law+Firm%2C+Business+Center%2C+Adlieh+Street%2C+Jounieh%2C+Lebanon"
               rel="noopener"
               target="_blank"
               >Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a

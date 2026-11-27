@@ -41,7 +41,8 @@ cd ~/blegal &amp;&amp; git pull --ff-only &amp;&amp; rsync -a --delete site/ ~/p
   error_page 404 /404.html;
 
   location = /index.php    { return 301 /; }
-  location = /lawyer.php   { return 301 /lawyer-$arg_id.html; }
+  location = /lawyer.php   { return 301 /team.html#$arg_id; }
+  location ~ ^/lawyer-([a-z0-9-]+)\.html$ { return 301 /team.html#$1; }
   location ~ ^/(about|team|services|contact|careers|legal)\.php$ { return 301 /$1.html; }
   location = /send.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/send.php; fastcgi_pass unix:/run/php/php8.2-fpm.sock; }
   location ~ /\.(?!well-known) { deny all; }
@@ -73,11 +74,12 @@ server { listen 80; listen 443 ssl; server_name www.blegal.me; return 301 https:
 <h2>5. Editing content later</h2>
 <p>Each page is an ordinary HTML file in <code>site/</code>, so you can open it in any editor (VS Code, for example) and change the text directly.</p>
 <p>The header and footer are repeated in every page. <strong>When you change them (for example a phone number), use your editor's "Find in files / Replace in files" across <code>site/*.html</code>.</strong></p>
-<p>To add a lawyer:
-1. Copy one <code>lawyer-&lt;name&gt;.html</code> page and change its text.
-2. Add the lawyer's card to <code>team.html</code> and to the team strip in <code>index.html</code>, and add an <code>&lt;option&gt;</code> in the "Preferred lawyer" list in <code>contact.html</code> and in <code>send.php</code>.
-3. Add the photo to <code>source-assets/img/</code>, register it in <code>tools/optimize_images.py</code>, then run the command below (requires Pillow: <code>pip install Pillow</code>).
-4. Add the new page's URL to <code>sitemap.xml</code>.</p>
+<p>To add a lawyer:</p>
+<ol>
+<li>In <code>team.html</code>, copy one <code>&lt;li class="lawyer"&gt;</code> block and change the photo, title, name and biography.</li>
+<li>Add the lawyer to the team strip in <code>index.html</code>, and add an <code>&lt;option&gt;</code> in the "Preferred lawyer" list in <code>contact.html</code> and in <code>send.php</code>.</li>
+<li>Add the photo to <code>source-assets/img/</code>, register it in <code>tools/optimize_images.py</code>, then run the command below (requires Pillow: <code>pip install Pillow</code>).</li>
+</ol>
 <pre><code class="language-bash">python3 tools/optimize_images.py
 </code></pre>
 <h2>6. Viewing it on your computer</h2>
