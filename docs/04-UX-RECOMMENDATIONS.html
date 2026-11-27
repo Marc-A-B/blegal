@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UX &amp; UI recommendations | bLEGAL website project</title>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="bar"><div class="bar__inner"><a class="bar__brand" href="index.html"><img src="../site/assets/img/logo-white.png" width="167" height="75" alt="bLEGAL">Website project</a><nav aria-label="Documents"><a href="index.html">Overview</a><a href="01-AUDIT.html">Audit of the current website</a><a href="02-STRATEGY.html">Redesign strategy</a><a href="03-SITEMAP.html">Sitemap</a><a href="04-UX-RECOMMENDATIONS.html" aria-current="page">UX & UI recommendations</a><a href="05-WIREFRAMES.html">Wireframe descriptions</a><a href="06-DESIGN-SYSTEM.html">Design system</a><a href="07-CONTENT-CHANGES.html">Content changes</a><a href="08-DEPLOYMENT.html">Deployment instructions</a><a href="09-MOCKUPS.html">Page mockups</a><a href="../site/index.html">Website</a></nav></div></header>
+<main>
+<article class="doc"><p class="eyebrow">Document 04</p>
+<h1>D. UX and UI recommendations</h1>
+<h2>Implemented in this facelift</h2>
+<h3>Navigation</h3>
+<ul>
+<li>Six top-level items, kept in the original order plus <strong>Careers</strong>. Contact becomes the persistent <strong>Schedule a consultation</strong> button.</li>
+<li>A sticky header that gains a shadow on scroll. The contact top bar has click-to-call numbers.</li>
+<li>On mobile, a full-screen menu with large tap targets (≥ 44 px), phone and e-mail shortcuts, and Esc to close.</li>
+<li>Breadcrumbs on all inner pages.</li>
+</ul>
+<h3>Client journeys</h3>
+<table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Entry point</th>
+<th>Path</th>
+<th>Conversion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Potential client (individual)</td>
+<td>Home › "Individuals &amp; Families"</td>
+<td>Real estate, inheritance, leasing, liability → service section</td>
+<td><strong>Request legal assistance</strong> (form pre-set to <em>assistance</em>, area attached)</td>
+</tr>
+<tr>
+<td>Corporate client</td>
+<td>Home › "Businesses &amp; Corporations", or Expertise</td>
+<td>Corporate, IP, labor, bankruptcy → lawyer profile (Anna Fahd: corporate &amp; arbitration)</td>
+<td><strong>Schedule a consultation</strong>, or <strong>Contact Anna</strong> (lawyer pre-selected)</td>
+</tr>
+<tr>
+<td>International client</td>
+<td>Home › "International Clients"</td>
+<td>Lebanon &amp; overseas, MENA network → contact</td>
+<td><strong>Contact a lawyer</strong> (form pre-set to <em>International enquiry</em>)</td>
+</tr>
+<tr>
+<td>Institutions (schools, NGOs, Wakf)</td>
+<td>Home › "Institutions"</td>
+<td>Education, Wakf, NGOs → Larissa Daoud profile (schools)</td>
+<td><strong>Schedule a consultation</strong></td>
+</tr>
+<tr>
+<td>Job applicant</td>
+<td>Home › "Join our team", Team page, footer</td>
+<td>Careers → how to apply</td>
+<td>E-mail application, or enquiry with topic <em>Careers</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Calls to action (hierarchy)</h3>
+<ol>
+<li><strong>Primary (blue):</strong> <em>Schedule a consultation</em>, in the header, hero, expertise sidebar, footer and CTA band.</li>
+<li><strong>Secondary (outline):</strong> <em>Explore our expertise</em>, <em>Meet the team</em>, <em>Call the office</em>.</li>
+<li><strong>Contextual (arrow links):</strong> <em>Request legal assistance</em>, <em>Contact a lawyer</em>, <em>Discuss your matter</em>, <em>Contact {first name}</em>.</li>
+</ol>
+<h3>Forms</h3>
+<ul>
+<li>Labels above fields, required fields marked, errors shown inline next to each field and summarised at the top. Focus moves to the summary.</li>
+<li>Pre-filled from the link the visitor clicked (topic, lawyer, practice area).</li>
+<li>Spam protection that visitors don't see: a hidden honeypot field, a minimum fill time, a CSRF token and a rate limit. There is no CAPTCHA.</li>
+<li>Post/Redirect/Get, so refreshing does not resend. There is a clear success state.</li>
+<li>If e-mail sending fails, a graceful fallback shows the phone number and e-mail address.</li>
+</ul>
+<h3>Readability</h3>
+<ul>
+<li>Body text is 17 px with a line height of 1.7, measured to ≤ 68 characters, and left-aligned instead of justified.</li>
+<li>The long About paragraph is split into three, with a pull-quote.</li>
+<li>Practice areas are grouped into four families, with a sticky table of contents that tracks your position.</li>
+</ul>
+<h2>Recommended next steps (content the Firm should supply)</h2>
+<ol>
+<li><strong>A vector logo (SVG)</strong> to replace the 167 px PNG, for sharp retina rendering.</li>
+<li><strong>Lawyer profiles:</strong> languages spoken, year of admission to the Beirut Bar, representative matters (anonymised) and publications. Each can be added as a new section in that lawyer's page (<code>site/lawyer-&lt;name&gt;.html</code>), below "Profile".</li>
+<li><strong>Missing practice areas:</strong> Mediation &amp; Arbitration, International Law and Family Law are named on the home page but have no description. Anna Fahd's arbitration specialism (and the Firm's Vis Moot connection) make <strong>Arbitration</strong> a strong addition.</li>
+<li><strong>Separate the NGO description</strong> from the Educational Institutions text, which is currently near-identical.</li>
+<li><strong>A French version</strong> (<code>?l=2</code>) for clients in France, and an <strong>Arabic version</strong> (<code>?l=3</code>) for local reach. The structure is ready for both.</li>
+<li><strong>Insights or publications:</strong> a simple news page for legal updates (for example, Lebanese leasing law reforms) would strengthen SEO and authority.</li>
+<li><strong>Updated team photography</strong> in a single consistent style (same background and lighting) for all lawyers.</li>
+<li><strong>A Google Business Profile</strong> linked to the site, with the same name, address and phone number as the structured data.</li>
+</ol>
+<nav class="pager" aria-label="Previous and next"><a href="03-SITEMAP.html">← Sitemap</a><a href="05-WIREFRAMES.html">Wireframe descriptions →</a></nav></article>
+</main>
+</body>
+</html>

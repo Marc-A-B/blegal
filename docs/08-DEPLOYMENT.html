@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deployment instructions | bLEGAL website project</title>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="bar"><div class="bar__inner"><a class="bar__brand" href="index.html"><img src="../site/assets/img/logo-white.png" width="167" height="75" alt="bLEGAL">Website project</a><nav aria-label="Documents"><a href="index.html">Overview</a><a href="01-AUDIT.html">Audit of the current website</a><a href="02-STRATEGY.html">Redesign strategy</a><a href="03-SITEMAP.html">Sitemap</a><a href="04-UX-RECOMMENDATIONS.html">UX & UI recommendations</a><a href="05-WIREFRAMES.html">Wireframe descriptions</a><a href="06-DESIGN-SYSTEM.html">Design system</a><a href="07-CONTENT-CHANGES.html">Content changes</a><a href="08-DEPLOYMENT.html" aria-current="page">Deployment instructions</a><a href="09-MOCKUPS.html">Page mockups</a><a href="../site/index.html">Website</a></nav></div></header>
+<main>
+<article class="doc"><p class="eyebrow">Document 08</p>
+<h1>Deployment instructions</h1>
+<p>The website is <strong>plain static HTML</strong>, with no build step, no database and no framework. One small PHP file, <code>send.php</code>, receives the contact form and e-mails it to the Firm. It runs on the same hosting as the current blegal.me, which already supports PHP.</p>
+<h2>0. Before you start</h2>
+<ol>
+<li><strong>Back up the current site.</strong> Download the whole document root (<code>public_html/</code> or similar) by FTP or the hosting file manager, and keep it as <code>blegal-backup-YYYYMMDD.zip</code>.</li>
+<li>Confirm that PHP <code>mail()</code> works on the host (used only by <code>send.php</code>), or plan to use SMTP (see section 3).</li>
+</ol>
+<h2>1. Upload (FTP/SFTP or the cPanel File Manager)</h2>
+<ol>
+<li>Upload <strong>the contents of the <code>site/</code> folder</strong> (not the folder itself) into the document root.</li>
+<li><strong>Delete the old PHP pages</strong> (<code>index.php</code>, <code>about.php</code>, <code>team.php</code>, <code>services.php</code>, <code>contact.php</code>) from the server. <code>.htaccess</code> redirects those addresses permanently to the new <code>.html</code> pages, including <code>?l=1</code> links, so bookmarks and search rankings carry over. The old pages must be gone, because <code>index.php</code> would otherwise take precedence on some hosts.</li>
+<li>The old folders <code>css/</code>, <code>js/</code>, <code>img/</code> and <code>fonts/</code> can also be deleted. Nothing in the new site uses them.</li>
+<li>Check that <code>.htaccess</code> was uploaded. Dotfiles are hidden in some FTP clients, so enable "show hidden files".</li>
+</ol>
+<h3>Option: Git deployment</h3>
+<pre><code class="language-bash"># On the server (SSH), once:
+git clone https://github.com/Marc-A-B/blegal.git ~/blegal
+# then point the domain's document root to ~/blegal/site, or copy site/ into public_html for each release:
+cd ~/blegal &amp;&amp; git pull --ff-only &amp;&amp; rsync -a --delete site/ ~/public_html/
+</code></pre>
+<h2>2. Nginx (if the host uses Nginx instead of Apache)</h2>
+<p><code>.htaccess</code> is ignored on Nginx. Use the following equivalent instead:</p>
+<pre><code class="language-nginx">server {
+  listen 443 ssl http2;
+  server_name blegal.me;
+  root /var/www/blegal/site;
+  index index.html;
+  error_page 404 /404.html;
+
+  location = /index.php    { return 301 /; }
+  location = /lawyer.php   { return 301 /lawyer-$arg_id.html; }
+  location ~ ^/(about|team|services|contact|careers|legal)\.php$ { return 301 /$1.html; }
+  location = /send.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/send.php; fastcgi_pass unix:/run/php/php8.2-fpm.sock; }
+  location ~ /\.(?!well-known) { deny all; }
+  location ~* \.(woff2|webp|jpg|png|ico)$ { expires 1y; add_header Cache-Control &quot;public, immutable&quot;; }
+  add_header Content-Security-Policy &quot;default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; frame-src https://www.google.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'&quot; always;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy strict-origin-when-cross-origin always;
+  gzip on; gzip_types text/css application/javascript image/svg+xml application/xml;
+}
+server { listen 80; listen 443 ssl; server_name www.blegal.me; return 301 https://blegal.me$request_uri; }
+</code></pre>
+<h2>3. E-mail delivery for the contact form</h2>
+<ul>
+<li><code>send.php</code> e-mails each enquiry <strong>from</strong> <code>website@blegal.me</code> <strong>to</strong> <code>info@blegal.me</code>, with the visitor's address as Reply-To. To change either address, edit the constants at the top of <code>send.php</code>.</li>
+<li>Make sure the domain's <strong>SPF</strong> record allows the web server, and enable <strong>DKIM</strong> in cPanel › <em>Email Deliverability</em>. Otherwise messages may land in spam.</li>
+<li>Spam protection: a hidden honeypot field, a minimum fill time, an origin check, and a limit of 5 messages per hour per visitor. There is no CAPTCHA.</li>
+<li>If the host blocks <code>mail()</code>, replace the <code>mail()</code> call in <code>send.php</code> with SMTP (for example PHPMailer).</li>
+<li>If the host has <strong>no PHP at all</strong>, change the form's <code>action</code> in <code>contact.html</code> to a form service such as Formspree, or remove the form and keep the phone and e-mail contact options.</li>
+<li>Test: submit the form and confirm the e-mail arrives. If sending fails, the visitor sees a message giving the phone number and e-mail address.</li>
+</ul>
+<h2>4. After go-live checklist</h2>
+<ul>
+<li>[ ] <code>https://blegal.me</code> loads; <code>http://</code> and <code>www.</code> redirect to <code>https://blegal.me</code>.</li>
+<li>[ ] Old addresses redirect: <code>/index.php?l=1</code> → <code>/</code>, <code>/about.php?l=1</code> → <code>/about.html</code>, and the same for <code>team</code>, <code>services</code> and <code>contact</code>.</li>
+<li>[ ] The contact form sends an e-mail and shows the thank-you message.</li>
+<li>[ ] <strong>Google Search Console:</strong> add the property, submit <code>https://blegal.me/sitemap.xml</code> and request indexing of the home page. The old site carried <code>noindex</code>, so this step matters.</li>
+<li>[ ] Test with <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> (target ≥ 90 on mobile) and the <a href="https://search.google.com/test/rich-results">Rich Results Test</a>.</li>
+</ul>
+<h2>5. Editing content later</h2>
+<p>Each page is an ordinary HTML file in <code>site/</code>, so you can open it in any editor (VS Code, for example) and change the text directly.</p>
+<p>The header and footer are repeated in every page. <strong>When you change them (for example a phone number), use your editor's "Find in files / Replace in files" across <code>site/*.html</code>.</strong></p>
+<p>To add a lawyer:
+1. Copy one <code>lawyer-&lt;name&gt;.html</code> page and change its text.
+2. Add the lawyer's card to <code>team.html</code> and to the team strip in <code>index.html</code>, and add an <code>&lt;option&gt;</code> in the "Preferred lawyer" list in <code>contact.html</code> and in <code>send.php</code>.
+3. Add the photo to <code>source-assets/img/</code>, register it in <code>tools/optimize_images.py</code>, then run the command below (requires Pillow: <code>pip install Pillow</code>).
+4. Add the new page's URL to <code>sitemap.xml</code>.</p>
+<pre><code class="language-bash">python3 tools/optimize_images.py
+</code></pre>
+<h2>6. Viewing it on your computer</h2>
+<p>Double-click <code>site/index.html</code>. The whole site works from disk, except sending the contact form, which needs the web server.</p>
+<nav class="pager" aria-label="Previous and next"><a href="07-CONTENT-CHANGES.html">← Content changes (for approval)</a><a href="09-MOCKUPS.html">Page mockups →</a></nav></article>
+</main>
+</body>
+</html>

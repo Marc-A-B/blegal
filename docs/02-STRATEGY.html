@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redesign strategy | bLEGAL website project</title>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="bar"><div class="bar__inner"><a class="bar__brand" href="index.html"><img src="../site/assets/img/logo-white.png" width="167" height="75" alt="bLEGAL">Website project</a><nav aria-label="Documents"><a href="index.html">Overview</a><a href="01-AUDIT.html">Audit of the current website</a><a href="02-STRATEGY.html" aria-current="page">Redesign strategy</a><a href="03-SITEMAP.html">Sitemap</a><a href="04-UX-RECOMMENDATIONS.html">UX & UI recommendations</a><a href="05-WIREFRAMES.html">Wireframe descriptions</a><a href="06-DESIGN-SYSTEM.html">Design system</a><a href="07-CONTENT-CHANGES.html">Content changes</a><a href="08-DEPLOYMENT.html">Deployment instructions</a><a href="09-MOCKUPS.html">Page mockups</a><a href="../site/index.html">Website</a></nav></div></header>
+<main>
+<article class="doc"><p class="eyebrow">Document 02</p>
+<h1>B. Redesign strategy: a facelift, not a new site</h1>
+<h2>Guiding principle</h2>
+<p><strong>Keep everything that makes bLEGAL recognisable and credible; change how it is presented, delivered and found.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Kept exactly as it is</th>
+<th>Changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logo, brand blue <code>#0068a6</code>, accent <code>#75c6e8</code>, Oswald as the heritage typeface</td>
+<td>Layout, spacing, type pairing, imagery treatment</td>
+</tr>
+<tr>
+<td>Every existing address keeps working: <code>index.php</code>, <code>about.php</code>, <code>team.php</code>, <code>services.php</code>, <code>contact.php</code> (with or without <code>?l=1</code>) redirect permanently (301) to their new <code>.html</code> pages</td>
+<td>Template code: Bootstrap 3, jQuery and the plugins are removed</td>
+</tr>
+<tr>
+<td>The same server and document root, with no build step</td>
+<td><strong>Plain static HTML pages</strong> that can be opened and edited directly. A single small <code>send.php</code> handles the contact form.</td>
+</tr>
+<tr>
+<td>All firm text: about, client lists, 12 practice areas, 5 lawyer bios, slider captions, footer statements</td>
+<td>Typo fixes only. Every edit is listed in <code>07-CONTENT-CHANGES.html</code></td>
+</tr>
+<tr>
+<td>All the firm's own photographs</td>
+<td>Converted to responsive WebP and JPEG, cropped and colour-graded with CSS overlays</td>
+</tr>
+<tr>
+<td>Phone numbers, e-mail, address, Google Maps location</td>
+<td>Made clickable (<code>tel:</code>, <code>mailto:</code>, directions)</td>
+</tr>
+</tbody>
+</table>
+<h2>Four strategic moves</h2>
+<ol>
+<li><strong>Surface the existing messages.</strong> The seven slider captions held the firm's best lines, but they rotated away and were hidden on phones. They now become fixed content:
+   - "Private Law Specialists with an Array of Expertise" is the H1.
+   - "Professional, efficient, and personal legal advice" is the lead.
+   - "Strategically located… facing the Court of Justice" introduces the location section.
+   - "A Team of Legal Professionals, All Under One Office" heads the About section.
+   - "Legal Counsel, serving your needs" heads the client journeys.
+   - "Visit us at our offices…" is the closing call to action.</li>
+<li><strong>Convert visitors.</strong> A consultation and enquiry funnel is added: a "Schedule a consultation" button is always in the header, every lawyer and practice area has its own call to action, and the contact form arrives pre-filled from the link the visitor clicked.</li>
+<li><strong>Authority through structure.</strong> Lawyer profiles become real pages with focus areas, education and bar admission. The 12 practice areas are grouped into four families, and proof points (Beirut Bar, Court of Justice, Lebanon and overseas, MENA network) sit straight under the hero.</li>
+<li><strong>Be findable and fast.</strong> The site becomes indexable, every page gets its own title and description, structured data and a sitemap are added, there is no third-party JavaScript, and the homepage drops from about 1.45 MB and 34+ requests to about 350 KB and 11 requests.</li>
+</ol>
+<h2>Visual direction: "Court-side premium"</h2>
+<ul>
+<li><strong>Navy and brand blue</strong> project authority and continuity with the logo. <strong>Warm stone neutrals</strong> keep the tone personal ("personal care" is a recurring promise in the firm's copy).</li>
+<li><strong>A serif display face (Cormorant Garamond)</strong> gives the editorial, international law-firm voice. <strong>Oswald</strong> is kept for labels and navigation (the link to the old site). <strong>Inter</strong> is used for highly legible body text.</li>
+<li><strong>The firm's real photography</strong> is shown full-bleed with navy overlays for a cinematic, consistent look. Practice-area stock images are desaturated so they recede and match.</li>
+<li>Near-square corners, hairline rules and generous whitespace give the sober, international look of a leading firm.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next"><a href="01-AUDIT.html">← Audit of the current website</a><a href="03-SITEMAP.html">Sitemap →</a></nav></article>
+</main>
+</body>
+</html>

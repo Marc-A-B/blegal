@@ -54,9 +54,99 @@
     });
   }
 
-  /* Move focus to form feedback so screen-reader users hear it */
-  var notice = document.querySelector('[data-autofocus]');
-  if (notice) notice.focus();
+  /* Current year in the footer */
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ------------------------------------------------------------------
+   * Contact form (contact.html) — pre-fill, validation, status messages.
+   * The form posts to send.php, which re-validates everything server-side.
+   * ------------------------------------------------------------------ */
+  var form = document.querySelector('form[action="send.php"]');
+  if (form) {
+    var AREAS = {
+      'business-corporate-law': 'Business and Corporate Law', 'intellectual-property-law': 'Intellectual Property Law',
+      'bankruptcy-liquidation': 'Bankruptcy & Liquidation', 'real-estate-law': 'Real Estate Law',
+      'inheritance-law': 'Inheritance Law', 'leasing-law': 'Leasing Law', 'civil-contract-law': 'Civil Contract Law',
+      'liability-torts': 'Liability Law & Torts', 'labor-law': 'Labor Law', 'educational-institutions': 'Educational Institutions',
+      'wakf': 'Wakf', 'non-governmental-organizations': 'Non-Governmental Organizations'
+    };
+    var params = new URLSearchParams(window.location.search);
+    var statusBox = document.querySelector('[data-form-status]');
+    var phone = '+961-9-938 638';
+
+    var showStatus = function (type, html) {
+      statusBox.innerHTML = '<div class="notice notice--' + type + '" role="' + (type === 'error' ? 'alert' : 'status') + '" tabindex="-1">' + html + '</div>';
+      statusBox.firstChild.focus();
+    };
+
+    // Anti-bot timestamp (send.php rejects forms submitted in under 3 seconds)
+    var ts = form.querySelector('[data-ts]');
+    if (ts) ts.value = String(Math.floor(Date.now() / 1000));
+
+    // Pre-select from links such as contact.html?topic=consultation&lawyer=anna-fahd&area=wakf
+    ['topic', 'lawyer'].forEach(function (key) {
+      var v = params.get(key), sel = form.elements[key];
+      if (v && sel && sel.querySelector('option[value="' + CSS.escape(v) + '"]')) sel.value = v;
+    });
+    var area = params.get('area');
+    if (area && AREAS[area]) {
+      form.elements.area.value = area;
+      var hint = form.querySelector('[data-area-hint]');
+      hint.textContent = 'Regarding: ' + AREAS[area];
+      hint.hidden = false;
+    }
+
+    // Result coming back from send.php
+    var st = params.get('status');
+    if (st === 'sent') {
+      var wrap = form.closest('.contact-form-wrap');
+      wrap.innerHTML = '<div class="notice notice--success" role="status" tabindex="-1"><h2 class="h3">Thank you — your message has been sent.</h2>' +
+        '<p>A member of the bLEGAL team will get back to you shortly. For urgent matters, please call <a href="tel:+9619938638">' + phone + '</a>.</p></div>';
+      wrap.firstChild.focus();
+    } else if (st === 'invalid') {
+      showStatus('error', '<p><strong>Some fields were missing or invalid.</strong> Please check the form and try again.</p>');
+    } else if (st === 'error') {
+      showStatus('error', '<p>We could not send your message right now. Please call us on <a href="tel:+9619938638">' + phone + '</a> or email <a href="mailto:info@blegal.me">info@blegal.me</a>.</p>');
+    }
+
+    // Client-side validation (same rules as send.php)
+    var rules = {
+      name: function (f) { return f.value.trim().length >= 2 || 'Please enter your full name.'; },
+      email: function (f) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.value.trim()) || 'Please enter a valid email address, e.g. name@company.com.'; },
+      phone: function (f) { return f.value.trim() === '' || /^[0-9+()\-.\s]{6,40}$/.test(f.value.trim()) || 'Please enter a valid phone number, or leave this field empty.'; },
+      message: function (f) { return f.value.trim().length >= 10 || 'Please briefly describe your matter (at least 10 characters).'; },
+      consent: function (f) { return f.checked || 'Please confirm you have read the privacy notice.'; }
+    };
+    var setError = function (field, msg) {
+      var id = field.id + '-error', old = document.getElementById(id);
+      if (old) old.remove();
+      if (msg === true) {
+        field.removeAttribute('aria-invalid');
+        var describedBy = field.id === 'message' && !form.querySelector('[data-area-hint]').hidden ? 'message-hint' : null;
+        if (describedBy) field.setAttribute('aria-describedby', describedBy); else field.removeAttribute('aria-describedby');
+        return true;
+      }
+      var p = document.createElement('p');
+      p.className = 'field__error';
+      p.id = id;
+      p.textContent = msg;
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', id);
+      field.closest('.field').appendChild(p);
+      return false;
+    };
+    form.addEventListener('submit', function (e) {
+      var errors = 0;
+      Object.keys(rules).forEach(function (name) {
+        var field = form.elements[name];
+        if (!setError(field, rules[name](field))) errors++;
+      });
+      if (errors) {
+        e.preventDefault();
+        showStatus('error', '<p><strong>Please correct the ' + errors + ' field' + (errors > 1 ? 's' : '') + ' below.</strong></p>');
+      }
+    });
+  }
 
   /* Expertise page: highlight current section in the table of contents */
   var tocLinks = document.querySelectorAll('.xp-toc a[href^="#"]');

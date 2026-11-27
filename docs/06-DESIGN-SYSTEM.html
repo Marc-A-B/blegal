@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design system | bLEGAL website project</title>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="bar"><div class="bar__inner"><a class="bar__brand" href="index.html"><img src="../site/assets/img/logo-white.png" width="167" height="75" alt="bLEGAL">Website project</a><nav aria-label="Documents"><a href="index.html">Overview</a><a href="01-AUDIT.html">Audit of the current website</a><a href="02-STRATEGY.html">Redesign strategy</a><a href="03-SITEMAP.html">Sitemap</a><a href="04-UX-RECOMMENDATIONS.html">UX & UI recommendations</a><a href="05-WIREFRAMES.html">Wireframe descriptions</a><a href="06-DESIGN-SYSTEM.html" aria-current="page">Design system</a><a href="07-CONTENT-CHANGES.html">Content changes</a><a href="08-DEPLOYMENT.html">Deployment instructions</a><a href="09-MOCKUPS.html">Page mockups</a><a href="../site/index.html">Website</a></nav></div></header>
+<main>
+<article class="doc"><p class="eyebrow">Document 06</p>
+<h1>Design system</h1>
+<p>Everything is implemented as CSS custom properties in <code>site/assets/css/site.css</code> (section 2, "Design tokens").</p>
+<h2>Colour palette</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Use</th>
+<th>Contrast on white</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--navy-950</code></td>
+<td><code>#071a2e</code></td>
+<td>Top bar, footer, hero overlays</td>
+<td>17.6:1</td>
+</tr>
+<tr>
+<td><code>--navy-900</code></td>
+<td><code>#0b2540</code></td>
+<td>Headings, dark sections, ghost buttons</td>
+<td>15.5:1</td>
+</tr>
+<tr>
+<td><code>--navy-800</code></td>
+<td><code>#123459</code></td>
+<td>Tag text</td>
+<td>12.6:1</td>
+</tr>
+<tr>
+<td><code>--blue-600</code></td>
+<td><strong><code>#0068a6</code></strong></td>
+<td><strong>Brand blue (from the original site)</strong>: primary buttons, links, eyebrows, rules</td>
+<td>5.9:1 (AA)</td>
+</tr>
+<tr>
+<td><code>--blue-700</code></td>
+<td><code>#00578c</code></td>
+<td>Hover and pressed states</td>
+<td>7.7:1</td>
+</tr>
+<tr>
+<td><code>--sky-300</code></td>
+<td><code>#75c6e8</code></td>
+<td>Original accent, <strong>used on dark backgrounds only</strong> (italic H1, labels)</td>
+<td>8.1:1 on navy-900</td>
+</tr>
+<tr>
+<td><code>--sky-100</code></td>
+<td><code>#e5f1f8</code></td>
+<td>Highlights, selection</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>--stone-50</code></td>
+<td><code>#f7f5f1</code></td>
+<td>Alternate section background</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>--stone-100</code></td>
+<td><code>#efebe4</code></td>
+<td>Secondary surface</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>--line</code></td>
+<td><code>#e2ddd4</code></td>
+<td>Hairline rules, borders</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#15212f</code></td>
+<td>Body text</td>
+<td>16.3:1</td>
+</tr>
+<tr>
+<td><code>--muted</code></td>
+<td><code>#566373</code></td>
+<td>Secondary text</td>
+<td>6.1:1 (AA)</td>
+</tr>
+<tr>
+<td><code>--success</code> / <code>--error</code></td>
+<td><code>#1f7a4d</code> / <code>#b42318</code></td>
+<td>Form feedback</td>
+<td>AA</td>
+</tr>
+</tbody>
+</table>
+<p>Ratio of use: about 60% white or stone, 25% navy, 10% brand blue, 5% sky accent.</p>
+<h2>Typography</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Typeface</th>
+<th>Weights</th>
+<th>Size (fluid)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display (H1–H3)</td>
+<td><strong>Cormorant Garamond</strong></td>
+<td>500, 600, 500 italic</td>
+<td>H1 40→72 px · H2 32→48 · H3 24→30</td>
+<td>Editorial authority. The italic in sky blue is the signature accent in the hero.</td>
+</tr>
+<tr>
+<td>Labels, nav, buttons</td>
+<td><strong>Oswald</strong> (kept from the original site)</td>
+<td>400, 500</td>
+<td>13–15 px, uppercase, +0.08–0.16 em tracking</td>
+<td>The continuity link with the old brand</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><strong>Inter</strong> (variable)</td>
+<td>400–600</td>
+<td>17 px, line height 1.7; lead 18→21 px</td>
+<td>Measure ≤ 68 ch, left-aligned</td>
+</tr>
+</tbody>
+</table>
+<p>All fonts are <strong>self-hosted WOFF2</strong> (about 140 KB in total, preloaded, <code>font-display: swap</code>). There are no Google Fonts requests, which helps privacy (GDPR) and speed.</p>
+<h2>Spacing and layout</h2>
+<ul>
+<li>8-point scale: <code>--s-1</code> 8 px … <code>--s-7</code> 96 px. Section padding is fluid from 64 to 112 px.</li>
+<li>Container 1200 px with a fluid gutter of 16–32 px.</li>
+<li>Grid patterns: split 50/50; prose 1:2; sidebar 280 px + content; profile content + 340 px aside.</li>
+<li>Radius 2 px (sober, near-square). One shadow token, used only on floating cards.</li>
+</ul>
+<h2>Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Classes</th>
+<th>Variants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Button</td>
+<td><code>.btn</code></td>
+<td><code>--primary</code>, <code>--ghost</code>, <code>--light</code>, <code>--outline-light</code>, <code>--lg</code>, <code>--block</code></td>
+</tr>
+<tr>
+<td>Arrow link</td>
+<td><code>.link-arrow</code></td>
+<td><code>--light</code></td>
+</tr>
+<tr>
+<td>Eyebrow</td>
+<td><code>.eyebrow</code></td>
+<td><code>--light</code></td>
+</tr>
+<tr>
+<td>Tags</td>
+<td><code>.tags</code></td>
+<td><code>--small</code></td>
+</tr>
+<tr>
+<td>Hero / page hero</td>
+<td><code>.hero</code>, <code>.page-hero</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Proof strip</td>
+<td><code>.proof</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Journey card</td>
+<td><code>.journey</code></td>
+<td><code>--dark</code></td>
+</tr>
+<tr>
+<td>Expertise index / item</td>
+<td><code>.xp-index</code>, <code>.xp-item</code>, <code>.xp-toc</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Lawyer card / strip / profile</td>
+<td><code>.lawyer-card</code>, <code>.team-strip</code>, <code>.profile-hero</code>, <code>.glance</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Form field</td>
+<td><code>.field</code></td>
+<td><code>--full</code>, <code>--check</code>, error state through <code>aria-invalid</code></td>
+</tr>
+<tr>
+<td>Notice</td>
+<td><code>.notice</code></td>
+<td><code>--success</code>, <code>--error</code></td>
+</tr>
+<tr>
+<td>CTA band, footer</td>
+<td><code>.cta-band</code>, <code>.site-footer</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Imagery rules</h2>
+<ul>
+<li>Use the firm's own photographs first. Hero and banner images get a navy gradient overlay (left-heavy so the text stays readable).</li>
+<li>Portraits are cropped 4:5 or 1:1, focused on the upper third, and slightly desaturated until hover.</li>
+<li>Practice-area images are grayscale until hover or targeted, so stock photos recede.</li>
+<li>Always use <code>&lt;picture&gt;</code> with WebP and a JPEG fallback, <code>srcset</code> and <code>sizes</code>, explicit width and height, and <code>loading="lazy"</code> below the fold.</li>
+</ul>
+<h2>Motion</h2>
+<ul>
+<li>200–400 ms transitions with <code>cubic-bezier(.2,.7,.2,1)</code>: underline grows, arrows nudge, images zoom slightly on hover.</li>
+<li>All motion is disabled under <code>prefers-reduced-motion</code>. There are no carousels or auto-rotation.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next"><a href="05-WIREFRAMES.html">← Wireframe descriptions</a><a href="07-CONTENT-CHANGES.html">Content changes (for approval) →</a></nav></article>
+</main>
+</body>
+</html>

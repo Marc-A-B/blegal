@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Audit of the current website | bLEGAL website project</title>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="bar"><div class="bar__inner"><a class="bar__brand" href="index.html"><img src="../site/assets/img/logo-white.png" width="167" height="75" alt="bLEGAL">Website project</a><nav aria-label="Documents"><a href="index.html">Overview</a><a href="01-AUDIT.html" aria-current="page">Audit of the current website</a><a href="02-STRATEGY.html">Redesign strategy</a><a href="03-SITEMAP.html">Sitemap</a><a href="04-UX-RECOMMENDATIONS.html">UX & UI recommendations</a><a href="05-WIREFRAMES.html">Wireframe descriptions</a><a href="06-DESIGN-SYSTEM.html">Design system</a><a href="07-CONTENT-CHANGES.html">Content changes</a><a href="08-DEPLOYMENT.html">Deployment instructions</a><a href="09-MOCKUPS.html">Page mockups</a><a href="../site/index.html">Website</a></nav></div></header>
+<main>
+<article class="doc"><p class="eyebrow">Document 01</p>
+<h1>A. Audit of the current website (blegal.me)</h1>
+<p><em>Audit date: 26 November 2026. Method: the five public pages were downloaded and read in full (<code>index.php</code>, <code>about.php</code>, <code>team.php</code>, <code>services.php</code>, <code>contact.php</code>), along with the stylesheets and all images. The same browser tooling used for the redesign also measured load weight.</em></p>
+<h2>1. What exists today</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Current state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Platform</td>
+<td>Hand-built PHP site by ITegrators, based on the "UNISTAR" HTML template. Uses Bootstrap 3, <strong>jQuery 1.9.1 (2013)</strong>, the Nivo Slider, a jQuery browser-rejection plugin and a black-and-white image plugin.</td>
+</tr>
+<tr>
+<td>URL structure</td>
+<td><code>index.php?l=1</code>, <code>about.php?l=1</code>, <code>team.php?l=1</code>, <code>services.php?l=1</code>, <code>contact.php?l=1</code>. <code>l=1</code> is English, the only language.</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>Home · About us · Our Team · Areas of Expertise · Contact · "EN" switch (one language only).</td>
+</tr>
+<tr>
+<td>Branding</td>
+<td>Folded-ribbon "b" logo with "LEGAL / LAW FIRM" (PNG, 167×75 px). Brand blue <code>#0068a6</code>, accent <code>#75c6e8</code>. Oswald + Arial.</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>A 7-image slider whose captions carry the key messages, an "About the Firm" text, and a 3-column footer (Address / Registered Member / Partner in the Region).</td>
+</tr>
+<tr>
+<td>About</td>
+<td>One justified paragraph, plus "Who are our clients?" in four columns (Institutions, Services Industry, Retail, Art &amp; Music).</td>
+</tr>
+<tr>
+<td>Team</td>
+<td>5 lawyers, each with a photo, title and one bio paragraph. There is a commented-out "in Association with" block.</td>
+</tr>
+<tr>
+<td>Expertise</td>
+<td>12 areas, each with a stock image and a short description.</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>A Google Maps iframe and a contact-info box. The banner says "Contact form", but <strong>there is no form</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Strengths to keep</h2>
+<ul>
+<li><strong>Strong, credible content.</strong> It covers the firm's founding by Me. Andre Bassil, a precise location facing the Court of Justice in Jounieh, Beirut Bar registration for every member, MENA connections, and a clear client base.</li>
+<li><strong>Good real photography.</strong> The building at dusk and at night, the library, the managing partner's office, team photos and professional portraits all build more trust than stock imagery.</li>
+<li><strong>A distinctive logo and brand blue.</strong> Both are recognisable and should be kept.</li>
+<li><strong>A clear list of 12 practice areas</strong>, each with its own description.</li>
+</ul>
+<h2>3. Weaknesses</h2>
+<h3>Design and brand</h3>
+<ul>
+<li>The template look dates from around 2014: heavy slider, small boxed layout, stock-style icons, and justified text with inline <code>&amp;emsp;</code> indents.</li>
+<li>Visual hierarchy is weak. The home page's main content is one text box, and key messages are hidden in slider captions that rotate away.</li>
+<li>Typography is inconsistent: Oswald everywhere for headings, Arial for body, and many inline <code>style=""</code> overrides.</li>
+<li>The logo exists only as a 167 px PNG, which is blurry on retina screens. There is no vector logo and no light version for dark backgrounds.</li>
+</ul>
+<h3>Navigation and user journeys</h3>
+<ul>
+<li>No primary call to action. "Contact us for info" is the only prompt, and <strong>there is no way to book a consultation or send an enquiry online</strong>.</li>
+<li>No paths for different audiences (individuals, corporate, international, institutions, job applicants).</li>
+<li><strong>No careers page.</strong></li>
+<li>No individual lawyer pages. Every bio sits inside a link to <code>#</code> (<code>&lt;a href="#"&gt;</code>), so clicking a card does nothing.</li>
+<li>Practice-area cards also link to <code>#</code>.</li>
+<li>On the contact page the e-mail address links to <code>#</code> instead of <code>mailto:</code>.</li>
+<li>Phone numbers are not clickable (<code>tel:</code>) on mobile.</li>
+</ul>
+<h3>Responsiveness</h3>
+<ul>
+<li>The homepage slider and every page banner are <strong>hidden on phones and small tablets</strong> (<code>hidden-xs hidden-sm</code>), so mobile visitors lose the hero messages and imagery.</li>
+<li>The Bootstrap 3 grid is nested incorrectly on the expertise page (rows inside columns), which breaks the card layout at several widths.</li>
+</ul>
+<h3>SEO</h3>
+<ul>
+<li><strong><code>&lt;meta name="robots" content="noindex, follow"&gt;</code> is set on every page, so the site asks Google not to index it.</strong> This is the single most damaging issue.</li>
+<li>Every page has the same <code>&lt;title&gt;bLEGAL&lt;/title&gt;</code> and the same meta description ("B-Legal, Law firm. Powered by ITegrators").</li>
+<li>No canonical URLs, Open Graph tags, structured data (LegalService, Person), <code>sitemap.xml</code> or <code>robots.txt</code>.</li>
+<li>Headings are misused: an <code>&lt;h2&gt;</code> sits inside a <code>&lt;p&gt;</code> inside an <code>&lt;a&gt;</code>, and there is no <code>&lt;h1&gt;</code> on most pages.</li>
+<li>Images have empty <code>alt</code> attributes.</li>
+</ul>
+<h3>Accessibility (WCAG 2.1)</h3>
+<ul>
+<li>No <code>lang</code> attribute on <code>&lt;html&gt;</code>, no skip link, and no landmarks beyond the header and footer.</li>
+<li>All slider and portrait images have <code>alt=""</code>.</li>
+<li>Block content is nested inside anchors that point to <code>#</code>, so screen readers announce meaningless links.</li>
+<li>The slider auto-rotates without a pause control (WCAG 2.2.2).</li>
+<li>Body text is justified (WCAG 1.4.8 advises against it), with small grey-on-white text in places.</li>
+</ul>
+<h3>Performance (Core Web Vitals)</h3>
+<ul>
+<li>34–39 requests per page. A mobile homepage load measured <strong>1.45 MB</strong>, mostly unoptimised slider JPEGs; the inner-page banners alone are 650–730 KB each.</li>
+<li>jQuery, Bootstrap JS and five plugins are loaded <strong>render-blocking in the <code>&lt;head&gt;</code></strong>.</li>
+<li>Google Fonts are loaded over <strong><code>http://</code></strong> through a CSS <code>@import</code> (mixed content, render-blocking), alongside duplicate self-hosted Oswald files.</li>
+<li>No WebP/AVIF, no responsive <code>srcset</code>, no lazy loading, and the Google Maps iframe loads eagerly.</li>
+</ul>
+<h3>Security</h3>
+<ul>
+<li><strong>jQuery 1.9.1 has known XSS vulnerabilities</strong> (CVE-2015-9251, CVE-2019-11358, CVE-2020-11022/11023).</li>
+<li>No Content-Security-Policy, HSTS, X-Content-Type-Options or Referrer-Policy headers were observed.</li>
+<li>The <code>?l=</code> parameter is passed to server code; its handling should be checked on the current server.</li>
+</ul>
+<h3>Content</h3>
+<ul>
+<li>Typos: "legal <strong>advise</strong>" → advice, "<strong>Bankrupcy</strong>" → Bankruptcy, "<strong>None</strong>-Governmental" → Non-Governmental, "as well qualified" → as well as qualified, "etc...".</li>
+<li>The "Educational Institutions" and "Non-Governmental Organizations" descriptions are near-identical.</li>
+<li>The NGO image's alt text reads "Schools &amp; Convents &amp; NGOs", and Wakf uses an image named <code>schools.jpg</code>.</li>
+<li>The name is spelled three ways: "bLEGAL", "B-Legal" and "bLegal".</li>
+<li>"Awesome negotiation skills" in the managing partner's bio is too informal for a law firm.</li>
+<li>The home page lists Mediation and Arbitration, International Law and Family Law, but these have no entry on the Areas of Expertise page.</li>
+<li>No legal notice, disclaimer or privacy notice, although the site processes enquiries.</li>
+</ul>
+<h2>4. Severity summary</h2>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td><code>noindex</code> on every page · no enquiry form · outdated jQuery with known vulnerabilities</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Hero and banners hidden on mobile · same title on every page · no lawyer pages · dead <code>#</code> links · 1.4 MB mobile homepage</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>No careers page · no structured data · accessibility gaps · no legal or privacy notice</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>Typos · inconsistent brand spelling · duplicated descriptions</td>
+</tr>
+</tbody>
+</table>
+<nav class="pager" aria-label="Previous and next"><a href="index.html">← Overview</a><a href="02-STRATEGY.html">Redesign strategy →</a></nav></article>
+</main>
+</body>
+</html>

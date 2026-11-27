@@ -17,22 +17,25 @@ jobs:
         with:
           php-version: '8.2'
 
-      - name: PHP syntax check
-        run: find site -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Contact form endpoint syntax
+        run: php -l site/send.php
 
-      - name: Smoke test every page
+      - name: Every link, image and anchor resolves
         run: |
-          cd site
-          printf "<?php return ['base_url'=>'http://localhost:8080','force_https'=>false];" > app/config.local.php
-          php -S localhost:8080 > /tmp/php.log 2>&1 &
-          sleep 1
-          for p in "" "index.php?l=1" about.php team.php services.php contact.php careers.php legal.php \
-                   "lawyer.php?id=andre-bassil" "lawyer.php?id=chady-aya" "lawyer.php?id=anna-fahd" \
-                   "lawyer.php?id=larissa-daoud" "lawyer.php?id=sandra-el-hage"; do
-            code=$(curl -s -o /tmp/page.html -w '%{http_code}' "http://localhost:8080/$p")
-            echo "$code /$p"
-            [ "$code" = "200" ] || exit 1
-            ! grep -qE '<b>(Warning|Notice|Fatal error|Deprecated)</b>' /tmp/page.html || exit 1
-          done
-          [ "$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:8080/lawyer.php?id=unknown')" = "404" ]
-          ! grep -qiE 'warning|fatal|deprecated' /tmp/php.log
+          python3 - <<'EOF'
+          import re, pathlib, sys, urllib.parse
+          bad = 0
+          for root in ['site', 'docs']:
+              for f in sorted(pathlib.Path(root).glob('*.html')):
+                  h = f.read_text()
+                  refs = re.findall(r'(?:href|src|action)="([^"]+)"', h)
+                  refs += [s.strip().split(' ')[0] for ss in re.findall(r'srcset="([^"]+)"', h) for s in ss.split(',')]
+                  for r in refs:
+                      if r.startswith(('http', 'mailto:', 'tel:', '#')) or r == '/':
+                          continue
+                      path = urllib.parse.urlparse(r).path
+                      target = pathlib.Path(root) / path.lstrip('/') if (f.name == '404.html' or path.startswith('/')) else f.parent / path
+                      if not target.exists():
+                          print(f'{f}: missing {r}'); bad += 1
+          sys.exit(1 if bad else 0)
+          EOF

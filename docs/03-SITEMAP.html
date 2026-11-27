@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sitemap | bLEGAL website project</title>
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<header class="bar"><div class="bar__inner"><a class="bar__brand" href="index.html"><img src="../site/assets/img/logo-white.png" width="167" height="75" alt="bLEGAL">Website project</a><nav aria-label="Documents"><a href="index.html">Overview</a><a href="01-AUDIT.html">Audit of the current website</a><a href="02-STRATEGY.html">Redesign strategy</a><a href="03-SITEMAP.html" aria-current="page">Sitemap</a><a href="04-UX-RECOMMENDATIONS.html">UX & UI recommendations</a><a href="05-WIREFRAMES.html">Wireframe descriptions</a><a href="06-DESIGN-SYSTEM.html">Design system</a><a href="07-CONTENT-CHANGES.html">Content changes</a><a href="08-DEPLOYMENT.html">Deployment instructions</a><a href="09-MOCKUPS.html">Page mockups</a><a href="../site/index.html">Website</a></nav></div></header>
+<main>
+<article class="doc"><p class="eyebrow">Document 03</p>
+<h1>C. Proposed sitemap</h1>
+<pre><code>blegal.me
+│
+├── Home ............................ index.html           (index.php → 301)
+│   ├── Hero: H1 + 2 CTAs
+│   ├── Proof strip (Bar · Court of Justice · Lebanon &amp; overseas · MENA)
+│   ├── About the Firm (excerpt)
+│   ├── How can we help? (journeys: Individuals · Businesses · International · Institutions · Careers)
+│   ├── Areas of Expertise index (12)
+│   ├── Legal Team strip (5)
+│   ├── Our offices (location)
+│   └── CTA band
+│
+├── About us ........................ about.html           (about.php → 301)
+│   ├── Our story · Our standards · Who are our clients? (4 sectors)
+│   └── Registered Member · Partner in the Region · Team link
+│
+├── Our Team ........................ team.html            (team.php → 301)
+│   └── Lawyer profile .............. lawyer-&lt;slug&gt;.html   (NEW, one per lawyer)
+│       ├── andre-bassil   ├── chady-aya   ├── anna-fahd
+│       ├── larissa-daoud  └── sandra-el-hage
+│
+├── Areas of Expertise .............. services.html        (services.php → 301)
+│   ├── Business &amp; Commercial ........ #business-corporate-law · #intellectual-property-law · #bankruptcy-liquidation
+│   ├── Property, Family &amp; Estates ... #real-estate-law · #inheritance-law · #leasing-law
+│   ├── Contracts, Liability &amp; Employment  #civil-contract-law · #liability-torts · #labor-law
+│   └── Institutions ................. #educational-institutions · #wakf · #non-governmental-organizations
+│
+├── Careers ......................... careers.html         (NEW)
+├── Contact ......................... contact.html         (contact.php → 301; now with an enquiry form)
+│   └── ?topic=consultation|assistance|corporate|international|careers|other
+│       &amp;lawyer=&lt;slug&gt;&amp;area=&lt;slug&gt;   → pre-filled form (contact.html?…)
+│
+├── Legal Notice &amp; Privacy .......... legal.html           (NEW)
+├── 404 ............................. 404.html             (NEW)
+├── send.php ........................ contact-form mail endpoint (the only PHP file)
+└── sitemap.xml · robots.txt                               (NEW)
+</code></pre>
+<p><strong>Backwards compatibility:</strong> every URL that exists today, including the <code>?l=1</code> versions, redirects permanently (301) to its new <code>.html</code> page through <code>site/.htaccess</code>, so bookmarks, business cards and search rankings carry over.</p>
+<p><strong>Ready for French and Arabic:</strong> add translated copies of the pages in <code>site/fr/</code> and <code>site/ar/</code> (with <code>&lt;html lang="fr"&gt;</code> or <code>&lt;html lang="ar" dir="rtl"&gt;</code>), then add a language link in the top bar. The CSS is RTL-ready.</p>
+<nav class="pager" aria-label="Previous and next"><a href="02-STRATEGY.html">← Redesign strategy</a><a href="04-UX-RECOMMENDATIONS.html">UX & UI recommendations →</a></nav></article>
+</main>
+</body>
+</html>
