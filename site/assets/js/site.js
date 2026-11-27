@@ -85,7 +85,11 @@
   }
 
   /* Current year in the footer */
-  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // Year in Beirut time (Asia/Beirut), so it rolls over at midnight on 1 January in Lebanon
+  var year;
+  try { year = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Beirut', year: 'numeric' }).format(new Date()); }
+  catch (err) { year = String(new Date().getFullYear()); }
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = year; });
 
   /* ------------------------------------------------------------------
    * Contact form (contact.html) — pre-fill, validation, status messages.
