@@ -421,11 +421,8 @@ main:focus { outline: none; }
 .notice--success { background: #eaf5ef; border-color: var(--success); }
 .notice--error { background: #fdeeec; border-color: var(--error); color: #7a1a12; }
 
-.map-facade { position: relative; display: grid; place-items: center; min-height: 420px; background: var(--navy-900); overflow: hidden; }
-.map-facade picture, .map-facade__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
-.map-facade__btn { position: relative; }
-.map-facade__note { position: absolute; bottom: 1rem; margin: 0; font-size: var(--fs-xs); color: rgba(255,255,255,.8); }
-.map-facade iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-embed { position: relative; height: clamp(320px, 45vw, 460px); background: var(--stone-100); border: 1px solid var(--line); }
+.map-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---------- 16. Careers ---------- */
 .checklist { list-style: none; margin: 1.5rem 0 0; padding: 0 !important; }
@@ -472,7 +469,7 @@ main:focus { outline: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 @media print {
-  .topbar, .site-header, .cta-band, .map-facade, .site-nav, .hero__actions, .xp-toc { display: none !important; }
+  .topbar, .site-header, .cta-band, .map-embed, .site-nav, .hero__actions, .xp-toc { display: none !important; }
   .hero, .page-hero, .section--navy { background: none; color: #000; }
   .hero__media, .page-hero__media { display: none; }
   .hero__title, .page-hero__title, .page-hero__lead { color: #000; }

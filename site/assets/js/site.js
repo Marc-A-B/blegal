@@ -37,23 +37,6 @@
     });
   }
 
-  /* Map facade: load Google Maps only on request */
-  var facade = document.querySelector('.map-facade');
-  var mapBtn = document.querySelector('[data-map-load]');
-  if (facade && mapBtn) {
-    mapBtn.addEventListener('click', function () {
-      var iframe = document.createElement('iframe');
-      iframe.src = facade.getAttribute('data-map-src');
-      iframe.title = 'Map: bLEGAL offices, Adlieh Street, Jounieh';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.setAttribute('allowfullscreen', '');
-      facade.innerHTML = '';
-      facade.appendChild(iframe);
-      iframe.focus();
-    });
-  }
-
   /* Homepage slideshow (the original blegal.me slider): autoplay with pause,
      arrows and dots. Without JavaScript the first slide simply stays visible. */
   var slider = document.querySelector('[data-slider]');
