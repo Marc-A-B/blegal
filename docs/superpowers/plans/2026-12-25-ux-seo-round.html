@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan: UX &amp; SEO round | bLEGAL website project</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<main><article class="doc">
+<p class="eyebrow">Implementation plan · 25 December 2026</p>
+<h1>UX &amp; SEO round — implementation plan</h1>
+<blockquote><p><strong>For agentic workers:</strong> REQUIRED SUB-SKILL: use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task by task. Steps use checkbox (☐) tracking.</p></blockquote>
+
+<p><strong>Goal:</strong> add 12 practice-area landing pages with drafted, approval-marked text, a mobile call bar, a sharp header logo and site-wide SEO structure, without leaving plain HTML.</p>
+<p><strong>Architecture:</strong> practice-area content lives in one data file (<code>tools/areas.json</code>); <code>tools/build_areas.py</code> renders it into static <code>site/&lt;slug&gt;.html</code> pages using the existing header/footer markup. A checker script (<code>tools/check_site.py</code>) is the test suite: links, anchors, images and SEO rules, run locally and in CI.</p>
+<p><strong>Tech stack:</strong> static HTML/CSS/vanilla JS; Python 3 (stdlib + Pillow) for build and checks; Playwright + axe-core for accessibility checks.</p>
+<p><strong>Spec:</strong> <a href="../specs/2026-12-25-ux-seo-round-design.html">docs/superpowers/specs/2026-12-25-ux-seo-round-design.html</a></p>
+
+<h2>Global constraints</h2>
+<ul>
+<li>Plain HTML/CSS/JS that opens from disk; existing design system in <code>site/assets/css/site.css</code>.</li>
+<li>Each area page starts with the existing paragraph word-for-word.</li>
+<li>All new copy logged in <code>docs/07-CONTENT-CHANGES.html</code> as "for partner approval".</li>
+<li>No testimonials, no "best/leading" claims, no comparisons, no promised results; no invented hours, numbers or credentials.</li>
+<li>WhatsApp and opening hours only once the Firm confirms them.</li>
+<li>Old links <code>services.html#&lt;slug&gt;</code> keep landing on that area's overview entry.</li>
+</ul>
+
+<h2>Review focus</h2>
+<ol>
+<li>Area pages opened from disk (<code>file://</code>): all links relative, nothing 404s — pinned by the checker's file-existence check (Task 1).</li>
+<li>Old anchor links <code>services.html#wakf</code> etc. still resolve — checker asserts all 12 ids remain in <code>services.html</code> (Task 3).</li>
+<li>FAQ structured data must match the visible questions exactly (Google penalises mismatch) — checker compares FAQPage JSON-LD to <code>&lt;details&gt;</code> summaries (Task 2).</li>
+<li>Mobile call bar must not hide the footer's last line or the form's Send button — body gets bottom padding equal to the bar; Playwright check at 390 px (Task 4).</li>
+<li>Visitors without JavaScript: FAQ uses native <code>&lt;details&gt;</code>, call bar is plain links — no JS dependency (Tasks 2, 4).</li>
+</ol>
+<hr>
+
+<h3>Task 1 — Site checker (the test suite)</h3>
+<p><strong>Files:</strong> create <code>tools/check_site.py</code>; modify <code>.github/workflows/ci.yml</code>.</p>
+<p><strong>Produces:</strong> <code>python3 tools/check_site.py</code> → exit 0 and "OK: N pages" when all rules pass; prints one line per failure and exits 1 otherwise.</p>
+<p>Rules (every <code>site/*.html</code> except <code>404.html</code> for SEO rules):</p>
+<ul>
+<li>every local <code>href/src/srcset/action</code> exists; every <code>#fragment</code> exists in its target;</li>
+<li>exactly one <code>&lt;h1&gt;</code>; <code>&lt;title&gt;</code> unique and ≤ 65 characters; meta description 70–160 characters and unique;</li>
+<li>canonical equals <code>https://blegal.me/&lt;file&gt;</code> (<code>/</code> for index);</li>
+<li>every JSON-LD block parses; every page except index has a <code>BreadcrumbList</code>;</li>
+<li><code>sitemap.xml</code> lists every indexable page exactly once, each with <code>&lt;lastmod&gt;</code>.</li>
+</ul>
+<ul class="plain">
+<li>☐ Write the script with these rules.</li>
+<li>☐ Run it — expected FAIL today: missing BreadcrumbList on about/team/services/contact/careers/legal; missing lastmod.</li>
+<li>☐ Replace the inline link check in CI with <code>python3 tools/check_site.py</code>.</li>
+<li>☐ Commit "Add site checker".</li>
+</ul>
+
+<h3>Task 2 — Practice-area pages</h3>
+<p><strong>Files:</strong> create <code>tools/areas.json</code>, <code>tools/build_areas.py</code>, 12 × <code>site/&lt;slug&gt;.html</code>; modify <code>site/assets/css/site.css</code> (area page styles), <code>tools/check_site.py</code>.</p>
+<p><strong>Interfaces:</strong> <code>areas.json</code> = list of objects <code>{slug, title, group, img, w, seo_title, seo_desc, original, handle[], steps[[title, text]], faqs[[q, a]], lawyers[slug], related[slug]}</code>. <code>python3 tools/build_areas.py</code> writes the 12 pages, copying header and footer from <code>site/services.html</code> (between <code>&lt;body&gt;</code> and <code>&lt;main</code>, and from <code>&lt;/main&gt;</code> to end), with "Areas of Expertise" marked current.</p>
+<p>Slugs (kept from the current anchors): business-corporate-law, intellectual-property-law, bankruptcy-liquidation, real-estate-law, inheritance-law, leasing-law, civil-contract-law, liability-torts, labor-law, educational-institutions, wakf, non-governmental-organizations.</p>
+<p>Lawyer mapping (builder's call from stated focus; flagged for approval): corporate → Anna, Chady, Andre · IP → Anna, Andre · bankruptcy → Andre, Anna · real estate → Chady, Sandra · inheritance → Chady, Sandra · leasing → Larissa, Sandra · contracts → Anna, Larissa, Sandra · liability → Larissa · labor → Larissa · education → Larissa · Wakf → Andre · NGOs → Larissa, Andre.</p>
+<p>Page layout: page hero (area image) with breadcrumbs Home › Areas of Expertise › Area; H1 "&lt;Area&gt;"; lead = original paragraph; "What we handle" checklist; "How we work" numbered steps; FAQ as <code>&lt;details&gt;</code>; "Lawyers for this area" cards linking <code>team.html#&lt;slug&gt;</code>; "Related areas" links; CTA band linking <code>contact.html?topic=assistance&amp;area=&lt;slug&gt;#enquiry</code>. JSON-LD: LegalService org + <code>Service</code> (provider = firm, areaServed Lebanon) + <code>FAQPage</code> + <code>BreadcrumbList</code>.</p>
+<ul class="plain">
+<li>☐ Extend the checker: 12 area pages exist; each has Service + FAQPage JSON-LD; FAQPage question names equal the <code>&lt;summary&gt;</code> texts in order; the original paragraph appears verbatim. Run — FAIL (pages missing).</li>
+<li>☐ Draft <code>areas.json</code> (sober, factual, Bar-compliant copy; 6–8 handle items, 3–4 steps, 3–4 FAQs per area).</li>
+<li>☐ Write <code>build_areas.py</code>; run it; run Prettier on the output.</li>
+<li>☐ Run the checker — area rules PASS (breadcrumb/lastmod rules on old pages may still fail until Task 3).</li>
+<li>☐ Commit "Add practice-area pages".</li>
+</ul>
+
+<h3>Task 3 — Linking, breadcrumbs and sitemap</h3>
+<p><strong>Files:</strong> modify <code>site/services.html</code>, <code>site/index.html</code>, <code>site/about.html</code>, <code>team.html</code>, <code>contact.html</code>, <code>careers.html</code>, <code>legal.html</code>, <code>site/sitemap.xml</code>, <code>tools/check_site.py</code>.</p>
+<ul class="plain">
+<li>☐ Extend the checker: <code>services.html</code> still contains all 12 ids; each overview entry links to its page. Run — FAIL.</li>
+<li>☐ Add "Read more about &lt;Area&gt;" link to each overview entry; point the home index items to the area pages.</li>
+<li>☐ Add BreadcrumbList JSON-LD to every inner page (visible breadcrumbs already exist).</li>
+<li>☐ Add the 12 pages to <code>sitemap.xml</code>; add <code>&lt;lastmod&gt;2026-12-25&lt;/lastmod&gt;</code> to every entry.</li>
+<li>☐ Run the checker — expected "OK".</li>
+<li>☐ Commit "Link practice-area pages; breadcrumbs schema; sitemap dates".</li>
+</ul>
+
+<h3>Task 4 — Mobile call bar and sharp logo</h3>
+<p><strong>Files:</strong> modify all <code>site/*.html</code> (bar markup before <code>&lt;/body&gt;</code>; logo <code>srcset</code>), <code>site/assets/css/site.css</code>, <code>tools/optimize_images.py</code>; create <code>site/assets/img/logo-2x.png</code>.</p>
+<p>Bar: <code>&lt;nav class="callbar" aria-label="Quick contact"&gt;</code> with "Call" (<code>tel:+9619938638</code>) and "Consultation" (<code>contact.html?topic=consultation#enquiry</code>); shown below 760 px only; <code>body</code> gets matching bottom padding. Logo: crop the 1104 px <code>blegalhome2a.jpg</code> to the logo's bounding box on white, resize to 334 px wide (2× of 167), export PNG with transparency removed against white; header <code>&lt;img srcset="assets/img/logo.png 1x, assets/img/logo-2x.png 2x"&gt;</code>.</p>
+<ul class="plain">
+<li>☐ Playwright check (390 × 844): bar visible; footer's last line and contact "Send message" button not covered at full scroll; bar hidden at 1280 px. Run — FAIL.</li>
+<li>☐ Implement bar, padding and logo.</li>
+<li>☐ Run Playwright check and axe on all pages — PASS, 0 violations.</li>
+<li>☐ Commit "Mobile call bar; retina logo".</li>
+</ul>
+
+<h3>Task 5 — Docs and mockups</h3>
+<p><strong>Files:</strong> modify <code>docs/03-SITEMAP.html</code>, <code>docs/05-WIREFRAMES.html</code>, <code>docs/07-CONTENT-CHANGES.html</code>, <code>docs/08-DEPLOYMENT.html</code> (how to edit areas and rebuild), <code>docs/09-MOCKUPS.html</code>, <code>docs/mockups/*</code>.</p>
+<ul class="plain">
+<li>☐ Log every new text block per area in the content-changes table, marked "for partner approval", plus the lawyer mapping.</li>
+<li>☐ Regenerate mockups; add one area page (Real Estate Law) to the gallery.</li>
+<li>☐ Run the checker — "OK"; commit "Docs for UX &amp; SEO round"; push to <code>main</code>.</li>
+</ul>
+</article></main>
+</body>
+</html>
