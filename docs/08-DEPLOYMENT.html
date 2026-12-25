@@ -82,6 +82,14 @@ server { listen 80; listen 443 ssl; server_name www.blegal.me; return 301 https:
 </ol>
 <pre><code class="language-bash">python3 tools/optimize_images.py
 </code></pre>
+<h3>Practice-area pages</h3>
+<p>The 12 area pages are generated from one file, <code>tools/areas.json</code>, so their layout stays identical. To change their text, edit that file and run the commands below. Editing an area page's HTML directly also works, but the next rebuild would overwrite it.</p>
+<pre><code class="language-bash">python3 tools/build_areas.py
+python3 tools/check_site.py
+</code></pre>
+<p>The build copies the header and footer from <code>site/services.html</code>, so make header or footer changes there (and in the other pages) before rebuilding.</p>
+<h3>Checking the site</h3>
+<p><code>python3 tools/check_site.py</code> checks every link, image and anchor, and the SEO rules (one heading per page, unique titles and descriptions, canonical addresses, breadcrumb data, sitemap). It runs automatically on GitHub for every push. <code>node tools/ui_check.js</code> tests the mobile call bar and the logo in a real browser (requires Playwright).</p>
 <h2>6. Viewing it on your computer</h2>
 <p>Double-click <code>site/index.html</code>. The whole site works from disk, except sending the contact form, which needs the web server.</p>
 <nav class="pager" aria-label="Previous and next"><a href="07-CONTENT-CHANGES.html">← Content changes (for approval)</a><a href="09-MOCKUPS.html">Page mockups →</a></nav></article>
