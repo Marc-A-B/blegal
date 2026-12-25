@@ -508,3 +508,5 @@ main:focus { outline: none; }
 .related__group { font-size: var(--fs-xs); color: var(--muted); }
 .related__title { font: 500 1.375rem/1.25 var(--font-display); }
 .xp-item__more { margin-right: 1.5rem; }
+.xp-item__title a { color: inherit; text-decoration: none; }
+.xp-item__title a:hover { color: var(--blue-600); text-decoration: underline; text-underline-offset: 4px; }

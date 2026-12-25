@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blegal.me/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://blegal.me/about.html</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://blegal.me/services.html</loc><changefreq>yearly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://blegal.me/team.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://blegal.me/contact.html</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://blegal.me/careers.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://blegal.me/legal.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://blegal.me/</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://blegal.me/about.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/services.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://blegal.me/business-corporate-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/intellectual-property-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/bankruptcy-liquidation.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/real-estate-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/inheritance-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/leasing-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/civil-contract-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/liability-torts.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/labor-law.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/educational-institutions.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/wakf.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/non-governmental-organizations.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/team.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/contact.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://blegal.me/careers.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://blegal.me/legal.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
