@@ -20,22 +20,5 @@ jobs:
       - name: Contact form endpoint syntax
         run: php -l site/send.php
 
-      - name: Every link, image and anchor resolves
-        run: |
-          python3 - <<'EOF'
-          import re, pathlib, sys, urllib.parse
-          bad = 0
-          for root in ['site', 'docs']:
-              for f in sorted(pathlib.Path(root).glob('*.html')):
-                  h = f.read_text()
-                  refs = re.findall(r'(?:href|src|action)="([^"]+)"', h)
-                  refs += [s.strip().split(' ')[0] for ss in re.findall(r'srcset="([^"]+)"', h) for s in ss.split(',')]
-                  for r in refs:
-                      if r.startswith(('http', 'mailto:', 'tel:', '#')) or r == '/':
-                          continue
-                      path = urllib.parse.urlparse(r).path
-                      target = pathlib.Path(root) / path.lstrip('/') if (f.name == '404.html' or path.startswith('/')) else f.parent / path
-                      if not target.exists():
-                          print(f'{f}: missing {r}'); bad += 1
-          sys.exit(1 if bad else 0)
-          EOF
+      - name: Site checker (links, anchors, SEO rules, sitemap, practice-area pages)
+        run: python3 tools/check_site.py
