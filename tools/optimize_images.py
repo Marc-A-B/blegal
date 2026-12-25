@@ -62,17 +62,34 @@ def main() -> None:
             r.save(OUT / f"{slug}-{w}.jpg", "JPEG", quality=80, optimize=True, progressive=True)
         print(f"{src_name:34} -> {slug} {widths}")
 
-    # Logo: keep the original brand PNG, add a white version for dark backgrounds.
-    logo = Image.open(SRC / "logo2.png").convert("RGBA")
-    logo.save(OUT / "logo.png", optimize=True)
-    white = Image.new("RGBA", logo.size, (255, 255, 255, 0))
-    white.putalpha(logo.getchannel("A"))
+    # Header logo: cut from the original 1104 px artwork (blegalhome2a.jpg), white made
+    # transparent, at 1x (75 px high) and 2x (150 px high) for sharp retina rendering.
+    art = Image.open(SRC / "blegalhome2a.jpg").convert("RGB").crop((141, 0, 985, 478))
+    px = art.load()
+    logo = Image.new("RGBA", art.size)
+    lp = logo.load()
+    for y in range(art.height):
+        for x in range(art.width):
+            r, g, b = px[x, y]
+            a = 255 - min(r, g, b)
+            if a < 8:
+                lp[x, y] = (255, 255, 255, 0)
+                continue
+            f = a / 255
+            lp[x, y] = tuple(max(0, min(255, round((c - (1 - f) * 255) / f))) for c in (r, g, b)) + (a,)
+    for scale, name in ((1, "logo.png"), (2, "logo-2x.png")):
+        h = 75 * scale
+        logo.resize((round(logo.width * h / logo.height), h), Image.LANCZOS).save(OUT / name, optimize=True)
+    # White logo for dark backgrounds (footer), from the original small brand PNG.
+    small = Image.open(SRC / "logo2.png").convert("RGBA")
+    white = Image.new("RGBA", small.size, (255, 255, 255, 0))
+    white.putalpha(small.getchannel("A"))
     white.save(OUT / "logo-white.png", optimize=True)
 
     # Social share image (1200x630) from the team photo.
     og = ImageOps.fit(Image.open(SRC / "5extended_team3.jpg").convert("RGB"), (1200, 630), Image.LANCZOS)
     og.save(OUT / "og-image.jpg", "JPEG", quality=82, optimize=True, progressive=True)
-    print("logo, logo-white, og-image done")
+    print("logo, logo-2x, logo-white, og-image done")
 
 
 if __name__ == "__main__":
