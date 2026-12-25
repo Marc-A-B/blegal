@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design: UX &amp; SEO round | bLEGAL website project</title>
+<link rel="stylesheet" href="../../assets/docs.css">
+</head>
+<body>
+<main><article class="doc">
+<p class="eyebrow">Design · 25 December 2026 · approved by Marc Bassil</p>
+<h1>UX &amp; SEO round</h1>
+
+<h2>Intent</h2>
+<p>Win more clients from Google (searches such as "real estate lawyer Jounieh", "company formation Lebanon") and turn more visitors into enquiries, while keeping the facelift rule: same brand, content and static HTML site in <code>Marc-A-B/blegal</code>.</p>
+
+<h2>Goals</h2>
+<ul>
+<li>One indexable landing page per practice area (12), with new drafted text marked for partner approval.</li>
+<li>Faster contact on phones: a sticky call bar.</li>
+<li>Stronger on-page SEO: breadcrumbs everywhere, FAQ structured data, sitemap dates, Service schema.</li>
+<li>Sharper header logo on high-resolution screens.</li>
+</ul>
+<h2>Non-goals</h2>
+<ul><li>French and Arabic versions (next round, once English text is approved).</li><li>A blog/news section.</li><li>Rebuilding the site in another tool (Lovable rebuilds as a React app in its cloud — ruled out by the facelift and HTML-only rules).</li></ul>
+<h2>Anti-goals</h2>
+<ul><li>Anything that breaches Lebanese Bar advertising rules: no testimonials, no "best/leading" claims, no comparisons, no promised results.</li><li>Invented facts: no fake hours, case results, numbers or credentials.</li></ul>
+
+<h2>Constraints</h2>
+<ul>
+<li>Plain HTML/CSS/JS, opens from disk; existing design system (<code>site/assets/css/site.css</code>).</li>
+<li>Existing practice-area paragraphs stay word-for-word at the top of each new page.</li>
+<li>All new copy logged in <code>docs/07-CONTENT-CHANGES.html</code> for partner approval.</li>
+<li>Old anchors <code>services.html#slug</code> keep working (the overview keeps its anchors and links to the new pages).</li>
+</ul>
+
+<h2>Approaches considered</h2>
+<table>
+<thead><tr><th>Approach</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Hand-written HTML pages, generated once from a small Python script kept in <code>tools/</code> (chosen)</strong></td><td>Pages stay plain HTML that can be edited directly; the script lets the 12 pages share one template now and be regenerated later after text changes.</td></tr>
+<tr><td>B. Expand <code>services.html</code> into one long page</td><td>Cheapest, but one page cannot rank for 12 different searches.</td></tr>
+<tr><td>C. Rebuild in Lovable / a framework</td><td>Breaks the facelift and HTML-only rules.</td></tr>
+</tbody></table>
+
+<h2>Design</h2>
+<ol>
+<li><strong>Practice-area pages</strong> <code>site/&lt;slug&gt;.html</code> (e.g. <code>real-estate-law.html</code>): page hero with breadcrumbs (Home › Areas of Expertise › Area); the original paragraph as lead; "What we handle" (6–8 bullets); "How we work" (3–4 steps); FAQ (3–4 Q&amp;A, FAQPage schema, <code>&lt;details&gt;</code> accordion); "Lawyers for this area" (photos from the team page, linking to <code>team.html#slug</code>); "Related areas" (2–3 links); consultation CTA pre-filled with the area. Unique title and description per page targeting "&lt;area&gt; lawyer in Lebanon / Jounieh".</li>
+<li><strong>Areas of Expertise overview</strong>: each entry gets a "Read more" link to its page; home index links to the pages.</li>
+<li><strong>Mobile call bar</strong>: fixed bottom bar on phones with "Call" (+961-9-938 638) and "Consultation"; WhatsApp added only once the Firm confirms a WhatsApp number.</li>
+<li><strong>Opening hours</strong>: added to contact page, footer and structured data only once the Firm provides them; nothing invented.</li>
+<li><strong>SEO</strong>: BreadcrumbList on every inner page; Service schema on each area page; FAQPage schema; sitemap with <code>lastmod</code>; internal linking between related areas.</li>
+<li><strong>Header logo</strong>: crisp version cut from the original 1104 px logo image (<code>blegalhome2a.jpg</code>), served at 2× for retina.</li>
+<li><strong>Docs</strong>: sitemap, wireframes, content changes and mockups updated.</li>
+</ol>
+
+<h2>Left to the builder</h2>
+<p>Exact drafted wording (sober, factual, Bar-compliant), which lawyers map to which area (from their stated focus), related-area pairings, bar styling within the design system.</p>
+</article></main>
+</body>
+</html>
