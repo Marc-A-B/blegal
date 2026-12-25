@@ -27,6 +27,8 @@ SITE = ROOT / "site"
 DOCS = ROOT / "docs"
 BASE = "https://blegal.me/"
 errors = []
+# Drafted copy that must not ship (review findings: service promises, outdated or advice-like statements)
+BANNED_COPY = ["One lawyer remains", "offshore", "What must an employment contract", "Do not admit liability"]
 
 
 def err(msg):
@@ -77,6 +79,9 @@ def main():
         h = f.read_text()
         check_links(SITE, f, h)
         blocks = json_ld(h, f.name)
+        for href in re.findall(r'<a\s[^>]*?href="([^"]+)"[^>]*?aria-current="page"', h):
+            if href.split("#")[0].split("?")[0] not in (f.name, "") and not (f.name == "index.html" and href in ("index.html", "./")):
+                err(f"{f.name}: aria-current=page on a link to {href}")
         if f.name == "404.html":
             continue
         if len(re.findall(r"<h1[\s>]", h)) != 1:
@@ -145,6 +150,17 @@ def main():
                 err(f"services.html: lost anchor #{a['slug']}")
             if f'href="{a["slug"]}.html"' not in services:
                 err(f"services.html: no link to {a['slug']}.html")
+
+    if areas_file.exists():
+        raw = areas_file.read_text()
+        for phrase in BANNED_COPY:
+            if phrase.lower() in raw.lower():
+                err(f"tools/areas.json: contains banned phrase '{phrase}'")
+        lst = next((b for b in json_ld((SITE / "services.html").read_text(), "services.html") if b.get("@type") == "ItemList"), None)
+        if lst:
+            for item in lst["itemListElement"]:
+                if "#" in item["url"]:
+                    err(f"services.html: ItemList url still an anchor: {item['url']}")
 
     # Docs links too
     for f in sorted(DOCS.rglob("*.html")):

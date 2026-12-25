@@ -55,6 +55,8 @@ def main():
                if n.get("@type") == "LegalService")
     header = src[src.index("<body"): src.index('<main id="main" tabindex="-1">')]
     header = header.replace('class="page-services"', 'class="page-area"', 1)
+    # The area page is inside 'Areas of Expertise' but is not that page: mark the section, not the page.
+    header = header.replace('href="services.html" aria-current="page"', 'href="services.html" aria-current="true"')
     footer = src[src.index("</main>"):]
 
     for a in areas:
